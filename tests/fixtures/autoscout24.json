@@ -1,0 +1,333 @@
+{
+ "numberOfResults": 2984,
+ "numberOfPages": 151,
+ "listings": [
+  {
+   "id": "a32fd93c-9f19-4773-9ed0-bd185411e737",
+   "url": "/offers/ford-nugget-active-320-l2-aufstelldach-acc-360-nav-shz-diesel-white-cat_ma29-a32fd93c-9f19-4773-9ed0-bd185411e737",
+   "vehicle": {
+    "articleType": "Caravan",
+    "type": "Caravan",
+    "make": "Ford",
+    "model": null,
+    "modelGroup": null,
+    "variant": null,
+    "motorTypeName": null,
+    "modelVersionInput": "Nugget Active 320 L2 Aufstelldach ACC*360*NAV*SHZ",
+    "modelVersionCustom": null,
+    "subtitle": null,
+    "offerType": "U",
+    "transmission": "Automatic",
+    "fuel": "Diesel",
+    "mileageInKm": "10 km",
+    "engineDisplacementInCCM": "1,996 cc",
+    "isCurrentlyDamaged": false
+   },
+   "tracking": {
+    "firstRegistration": "12-2026",
+    "fuelType": "d",
+    "imageContent": "no-placeholder|0.3136158369729346",
+    "isSmyleEligible": "false",
+    "mileage": "10",
+    "priceLabel": "unknown",
+    "price": "66590",
+    "orderBucket": "0",
+    "modelTaxonomy": "[make_id:29, model_group_id:, variant_id:, generation_id:, motortype_id:, trim_id:];"
+   },
+   "vehicleDetails": [
+    {
+     "data": "10 km",
+     "iconName": "mileage_odometer",
+     "ariaLabel": "Mileage"
+    },
+    {
+     "data": "Automatic",
+     "iconName": "gearbox",
+     "ariaLabel": "Gear"
+    },
+    {
+     "data": "12/2026",
+     "iconName": "calendar",
+     "ariaLabel": "First registration"
+    },
+    {
+     "data": "Diesel",
+     "iconName": "gas_pump",
+     "ariaLabel": "Fuel type"
+    },
+    {
+     "data": "125 kW (170 hp)",
+     "iconName": "speedometer",
+     "ariaLabel": "Power"
+    },
+    {
+     "data": "- (Number of sleeps)",
+     "isPlaceholder": true,
+     "iconName": "bed",
+     "ariaLabel": "Number of beds"
+    },
+    {
+     "data": "Pre-registered",
+     "iconName": "person",
+     "ariaLabel": "Vehicle type"
+    },
+    {
+     "data": "8.9 l/100 km (comb.)",
+     "iconName": "water_drop",
+     "ariaLabel": "Fuel consumption",
+     "name": "fuelConsumption"
+    },
+    {
+     "data": "234 g/km (comb.)",
+     "iconName": "leaf",
+     "ariaLabel": "CO₂-emissions",
+     "name": "co2Emission"
+    }
+   ],
+   "images": [
+    "https://prod.pictures.autoscout24.net/listing-images/a32fd93c-9f19-4773-9ed0-bd185411e737_951ca5a4-b608-4968-9a3f-09209be4eb06.jpg/250x188.webp"
+   ],
+   "price": {
+    "priceFormatted": "€ 66,590",
+    "isVatLabelLegallyRequired": false,
+    "priceSuperscriptString": "1",
+    "priceRaw": 66590,
+    "isConditionalPrice": false
+   },
+   "location": {
+    "countryCode": "DE",
+    "zip": "00000",
+    "city": "Voorbeeldstad",
+    "street": "Voorbeeldstraat 1"
+   },
+   "seller": {
+    "type": "Dealer",
+    "companyName": "Voorbeeld Campers 1",
+    "contactName": "Jan Voorbeeld",
+    "phones": [
+     {
+      "callTo": "+31000000000"
+     }
+    ]
+   }
+  },
+  {
+   "id": "6e8ba431-bdc7-48af-a462-51935b5c312d",
+   "url": "/offers/buerstner-papillon-pc-6-0-diesel-white-cat_ma20047-6e8ba431-bdc7-48af-a462-51935b5c312d",
+   "vehicle": {
+    "articleType": "Caravan",
+    "type": "Caravan",
+    "make": "Bürstner",
+    "model": null,
+    "modelGroup": null,
+    "variant": null,
+    "motorTypeName": null,
+    "modelVersionInput": "Papillon PC 6.0",
+    "modelVersionCustom": null,
+    "subtitle": null,
+    "offerType": "N",
+    "transmission": "Manual",
+    "fuel": "Diesel",
+    "engineDisplacementInCCM": "2,200 cc"
+   },
+   "tracking": {
+    "firstRegistration": "new",
+    "fuelType": "d",
+    "imageContent": "no-placeholder|0.3305220369498091",
+    "isSmyleEligible": "unknown",
+    "mileage": "unknown",
+    "priceLabel": "unknown",
+    "price": "46500",
+    "orderBucket": "unknown",
+    "modelTaxonomy": "[make_id:20047, model_group_id:, variant_id:, generation_id:, motortype_id:, trim_id:];"
+   },
+   "vehicleDetails": [
+    {
+     "data": "- km",
+     "isPlaceholder": true,
+     "iconName": "mileage_odometer",
+     "ariaLabel": "Mileage"
+    },
+    {
+     "data": "Manual",
+     "iconName": "gearbox",
+     "ariaLabel": "Gear"
+    },
+    {
+     "data": "- (First Registration)",
+     "isPlaceholder": true,
+     "iconName": "calendar",
+     "ariaLabel": "First registration"
+    },
+    {
+     "data": "Diesel",
+     "iconName": "gas_pump",
+     "ariaLabel": "Fuel type"
+    },
+    {
+     "data": "88 kW (120 hp)",
+     "iconName": "speedometer",
+     "ariaLabel": "Power"
+    },
+    {
+     "data": "sleeps 2",
+     "iconName": "bed",
+     "ariaLabel": "Number of beds"
+    },
+    {
+     "data": "New",
+     "iconName": "person",
+     "ariaLabel": "Vehicle type"
+    },
+    {
+     "data": "- (l/100 km)",
+     "isPlaceholder": true,
+     "iconName": "water_drop",
+     "ariaLabel": "Fuel consumption",
+     "name": "fuelConsumption"
+    },
+    {
+     "data": "- (g/km)",
+     "iconName": "leaf",
+     "isPlaceholder": true,
+     "ariaLabel": "CO₂-emissions",
+     "name": "co2Emission"
+    }
+   ],
+   "images": [
+    "https://prod.pictures.autoscout24.net/listing-images/6e8ba431-bdc7-48af-a462-51935b5c312d_5cc5448d-d596-4e84-9619-25e079cadb5b.jpg/250x188.webp"
+   ],
+   "price": {
+    "priceFormatted": "€ 46,500",
+    "isVatLabelLegallyRequired": false,
+    "priceSuperscriptString": "1",
+    "priceRaw": 46500,
+    "isConditionalPrice": false
+   },
+   "location": {
+    "countryCode": "DE",
+    "zip": "00000",
+    "city": "Voorbeeldstad",
+    "street": "Voorbeeldstraat 1"
+   },
+   "seller": {
+    "type": "Dealer",
+    "companyName": "Voorbeeld Campers 2",
+    "contactName": "Jan Voorbeeld",
+    "phones": [
+     {
+      "callTo": "+31000000000"
+     }
+    ]
+   }
+  },
+  {
+   "id": "0cab5d19-76dd-4a9c-b465-03079b9eeb40",
+   "url": "/offers/sunlight-cliff-600-diesel-cat_ma20342-0cab5d19-76dd-4a9c-b465-03079b9eeb40",
+   "vehicle": {
+    "articleType": "Caravan",
+    "type": "Caravan",
+    "make": "Sunlight",
+    "model": null,
+    "modelGroup": null,
+    "variant": null,
+    "motorTypeName": null,
+    "modelVersionInput": "Cliff 600",
+    "modelVersionCustom": null,
+    "subtitle": null,
+    "offerType": "U",
+    "transmission": "Automatic",
+    "fuel": "Diesel",
+    "mileageInKm": "6,800 km"
+   },
+   "tracking": {
+    "firstRegistration": "07-2025",
+    "fuelType": "d",
+    "imageContent": "no-placeholder|0.30440144674978875",
+    "isSmyleEligible": "false",
+    "mileage": "6800",
+    "priceLabel": "unknown",
+    "price": "62900",
+    "orderBucket": "unknown",
+    "modelTaxonomy": "[make_id:20342, model_group_id:, variant_id:, generation_id:, motortype_id:, trim_id:];"
+   },
+   "vehicleDetails": [
+    {
+     "data": "6,800 km",
+     "iconName": "mileage_odometer",
+     "ariaLabel": "Mileage"
+    },
+    {
+     "data": "Automatic",
+     "iconName": "gearbox",
+     "ariaLabel": "Gear"
+    },
+    {
+     "data": "07/2025",
+     "iconName": "calendar",
+     "ariaLabel": "First registration"
+    },
+    {
+     "data": "Diesel",
+     "iconName": "gas_pump",
+     "ariaLabel": "Fuel type"
+    },
+    {
+     "data": "103 kW (140 hp)",
+     "iconName": "speedometer",
+     "ariaLabel": "Power"
+    },
+    {
+     "data": "sleeps 4",
+     "iconName": "bed",
+     "ariaLabel": "Number of beds"
+    },
+    {
+     "data": "Used",
+     "iconName": "person",
+     "ariaLabel": "Vehicle type"
+    },
+    {
+     "data": "- (l/100 km)",
+     "isPlaceholder": true,
+     "iconName": "water_drop",
+     "ariaLabel": "Fuel consumption",
+     "name": "fuelConsumption"
+    },
+    {
+     "data": "- (g/km)",
+     "iconName": "leaf",
+     "isPlaceholder": true,
+     "ariaLabel": "CO₂-emissions",
+     "name": "co2Emission"
+    }
+   ],
+   "images": [
+    "https://prod.pictures.autoscout24.net/listing-images/0cab5d19-76dd-4a9c-b465-03079b9eeb40_3e2dc54a-7b0e-48db-9983-5d45ba84f69e.jpg/250x188.webp"
+   ],
+   "price": {
+    "priceFormatted": "€ 62,900",
+    "isVatLabelLegallyRequired": false,
+    "priceSuperscriptString": "1",
+    "priceRaw": 62900,
+    "isConditionalPrice": false
+   },
+   "location": {
+    "countryCode": "DE",
+    "zip": "00000",
+    "city": "Voorbeeldstad",
+    "street": "Voorbeeldstraat 1"
+   },
+   "seller": {
+    "type": "Dealer",
+    "companyName": "Voorbeeld Campers 3",
+    "contactName": "Jan Voorbeeld",
+    "phones": [
+     {
+      "callTo": "+31000000000"
+     }
+    ]
+   }
+  }
+ ]
+}

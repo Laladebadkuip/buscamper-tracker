@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' https:; connect-src 'self' https://api.github.com https://raw.githubusercontent.com; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<title>Buscamper Tracker</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<meta name="theme-color" content="#0c0c0c">
+<meta name="color-scheme" content="dark">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="Buscampers">
+<link rel="stylesheet" href="style.css">
+<script src="filters.js" defer></script>
+<script src="app.js" defer></script>
+<script src="push-client.js" defer></script>
+</head>
+<body>
+<svg width="0" height="0" class="sprite" aria-hidden="true">
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.1a4.3 4.3 0 0 1 7.5 2.7C19.5 15.4 12 20 12 20z"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M8.5 3.5h7l-1 7 3 3.5h-11l3-3.5zM12 14v6.5"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.7M20 3.5v5h-5"/></symbol>
+  <symbol id="i-settings" viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></symbol>
+  <symbol id="i-filter" viewBox="0 0 24 24"><path d="M4 6h16M7 12h10M10 18h4"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+  <symbol id="i-open" viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></symbol>
+  <symbol id="i-van" viewBox="0 0 24 24"><path d="M3 16.5V8a1.5 1.5 0 0 1 1.5-1.5H15l4 5 2 1v4h-2M9 16.5h6M3 16.5h2M3.5 11.5H19M9.5 6.5v5"/><circle cx="7" cy="16.8" r="1.9"/><circle cx="17" cy="16.8" r="1.9"/></symbol>
+</svg>
+
+<a class="skip" href="#results">Naar de advertenties</a>
+
+<header class="topbar">
+  <h1 class="brand"><img src="icon.svg" width="32" height="32" alt="">Buscamper Tracker</h1>
+  <label class="search">
+    <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>
+    <input id="search" type="search" autocomplete="off" enterkeyhint="search" aria-label="Zoek in advertenties" placeholder="Zoek op model, plaats of verkoper">
+  </label>
+  <div class="top-actions">
+    <button type="button" class="button" id="favorites" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-heart"/></svg><span>Favorieten</span><span class="count" id="favorite-count"></span></button>
+    <button type="button" class="button" id="refresh"><svg class="icon" aria-hidden="true"><use href="#i-refresh"/></svg><span>Nu controleren</span></button>
+    <button type="button" class="button" id="settings"><svg class="icon" aria-hidden="true"><use href="#i-settings"/></svg><span>Instellingen</span></button>
+  </div>
+</header>
+
+<div class="layout">
+  <aside id="filter-side" aria-label="Filters">
+    <div id="filter-panel"></div>
+  </aside>
+
+  <main id="main">
+    <div class="overview">
+      <button type="button" id="market" class="market" hidden></button>
+      <button type="button" id="sites" class="sites" hidden></button>
+    </div>
+    <p id="notice" class="notice" role="alert" hidden></p>
+
+    <div class="toolbar">
+      <button type="button" class="button" id="open-filters"><svg class="icon" aria-hidden="true"><use href="#i-filter"/></svg>Filters<span class="count" id="filter-count"></span></button>
+      <p id="result-count" class="result-count" role="status"></p>
+      <label class="switch"><input type="checkbox" id="show-sold">Toon ook verkochte</label>
+      <label class="sort"><span>Sorteer op</span>
+        <select id="sort">
+          <option value="new">Nieuwste eerst</option>
+          <option value="price">Prijs, laag naar hoog</option>
+          <option value="price-desc">Prijs, hoog naar laag</option>
+          <option value="km">Kilometerstand, laagste eerst</option>
+          <option value="year">Bouwjaar, nieuwste eerst</option>
+          <option value="length">Lengte, dichtst bij 5,40 m</option>
+        </select>
+      </label>
+    </div>
+    <div id="chips" class="chips" role="group" aria-label="Actieve filters"></div>
+
+    <h2 class="sr-only">Advertenties</h2>
+    <div id="results" class="results" tabindex="-1" aria-busy="true"></div>
+    <div class="more"><button type="button" class="button" id="more" hidden>Toon meer</button></div>
+  </main>
+</div>
+
+<dialog id="filter-sheet" class="sheet" aria-labelledby="filter-sheet-title">
+  <header class="dialog-head"><h2 id="filter-sheet-title">Filters</h2><button type="button" class="icon-button" data-close aria-label="Sluiten"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button></header>
+  <div class="dialog-body" id="filter-sheet-body"></div>
+  <footer class="dialog-foot"><button type="button" class="button primary" data-close id="sheet-done">Toon advertenties</button></footer>
+</dialog>
+
+<dialog id="detail" class="dialog wide" aria-labelledby="detail-title">
+  <header class="dialog-head"><h2 id="detail-title"></h2><button type="button" class="icon-button" data-close aria-label="Sluiten"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button></header>
+  <div class="dialog-body" id="detail-body"></div>
+</dialog>
+
+<dialog id="market-dialog" class="dialog wide" aria-labelledby="market-title">
+  <header class="dialog-head"><h2 id="market-title">Prijsontwikkeling</h2><button type="button" class="icon-button" data-close aria-label="Sluiten"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button></header>
+  <div class="dialog-body" id="market-body"></div>
+</dialog>
+
+<dialog id="sites-dialog" class="dialog" aria-labelledby="sites-title">
+  <header class="dialog-head"><h2 id="sites-title">Websites</h2><button type="button" class="icon-button" data-close aria-label="Sluiten"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button></header>
+  <div class="dialog-body" id="sites-body"></div>
+</dialog>
+
+<dialog id="settings-dialog" class="dialog" aria-labelledby="settings-title">
+  <header class="dialog-head"><h2 id="settings-title">Instellingen</h2><button type="button" class="icon-button" data-close aria-label="Sluiten"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button></header>
+  <div class="dialog-body">
+    <section id="token-settings" hidden>
+      <h3>Wijzigen vanaf dit apparaat</h3>
+      <p class="hint" id="token-state"></p>
+      <form id="token-form">
+        <label class="field"><span>GitHub-token</span><input name="token" type="password" autocomplete="off" spellcheck="false" placeholder="github_pat_…"></label>
+        <details>
+          <summary>Zo maak je een token</summary>
+          <ol>
+            <li>Open <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer">een nieuw token op GitHub</a>.</li>
+            <li>Kies bij Repository access alleen <strong id="token-repo"></strong>.</li>
+            <li>Zet bij Permissions zowel Contents als Actions op Read and write.</li>
+            <li>Kopieer het token en plak het hierboven.</li>
+          </ol>
+        </details>
+        <p class="hint">Het token blijft in de browser op dit apparaat en gaat alleen naar GitHub.</p>
+        <div class="actions"><button class="button primary">Token opslaan</button><button type="button" class="button" id="token-remove">Token verwijderen</button></div>
+        <p class="message" id="token-message" role="status"></p>
+      </form>
+    </section>
+    <section>
+      <h3>Zoeken</h3>
+      <form id="search-settings" novalidate>
+        <label class="field"><span>Websites controleren</span>
+          <select name="interval">
+            <option value="15min">Elk kwartier</option>
+            <option value="hour">Elk uur</option>
+            <option value="day">Elke dag</option>
+            <option value="manual">Alleen als ik het vraag</option>
+          </select>
+        </label>
+        <div class="pair">
+          <label class="field"><span>Bouwjaar vanaf</span><input name="year_from" inputmode="numeric" autocomplete="off"></label>
+          <label class="field"><span>Maximumprijs (€)</span><input name="price_to" inputmode="numeric" autocomplete="off"></label>
+        </div>
+        <fieldset class="field"><legend>Landen</legend>
+          <div class="checks">
+            <label class="check"><input type="checkbox" name="countries" value="NL">Nederland</label>
+            <label class="check"><input type="checkbox" name="countries" value="DE">Duitsland</label>
+            <label class="check"><input type="checkbox" name="countries" value="BE">België</label>
+          </div>
+        </fieldset>
+        <p class="hint">Dit bepaalt welke advertenties worden verzameld. Het geldt vanaf de volgende controle.</p>
+        <div class="actions"><button class="button primary">Opslaan</button></div>
+        <p class="message" id="search-message" role="status"></p>
+      </form>
+    </section>
+    <section>
+      <h3>Meldingen</h3>
+      <label class="check"><input type="checkbox" id="alerts-on">Meldingen bij nieuwe buscampers</label>
+      <p class="hint">Voor buscampers die bij je beginfilters passen. Koppel hieronder je telefoon om ze te ontvangen.</p>
+      <p class="message" id="alerts-message" role="status"></p>
+    </section>
+    <section id="push-settings"></section>
+  </div>
+</dialog>
+
+<div id="toast" class="toast" role="status" popover="manual"></div>
+<div id="pull" class="pull" aria-hidden="true"><svg class="icon"><use href="#i-refresh"/></svg></div>
+<noscript><p class="notice">Zet JavaScript aan om de advertenties te bekijken.</p></noscript>
+</body>
+</html>

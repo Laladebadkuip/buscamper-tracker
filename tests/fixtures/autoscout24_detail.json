@@ -1,0 +1,95 @@
+{
+ "listingDetails": {
+  "id": "0cab5d19-76dd-4a9c-b465-03079b9eeb40",
+  "description": "Adventure Ausstattung 600<br />L&auml;nge: 599cm<br />4 Schlafpl&auml;tze (2 im Aufstelldach)",
+  "createdTimestampWithOffset": "2026-12-29T16:29:32.889Z",
+  "vehicle": {
+   "make": "Sunlight",
+   "modelVersionInput": "Cliff 600",
+   "mileageInKmRaw": 6800,
+   "firstRegistrationDateRaw": "2025-07-01",
+   "bodyType": "Panel van",
+   "numberOfSeats": null,
+   "rawPowerInHp": 140,
+   "transmissionType": "Automatic",
+   "fuelCategory": {
+    "raw": "D",
+    "formatted": "Diesel"
+   },
+   "numberOfBeds": 4,
+   "productionYear": null,
+   "equipment": {
+    "comfortAndConvenience": [
+     {
+      "id": "Auxiliary air conditioning",
+      "categoryName": "Comfort & Convenience",
+      "categoryId": "comfortAndConvenience"
+     },
+     {
+      "id": "Leather steering wheel",
+      "categoryName": "Comfort & Convenience",
+      "categoryId": "comfortAndConvenience"
+     },
+     {
+      "id": "Navigation system",
+      "categoryName": "Comfort & Convenience",
+      "categoryId": "comfortAndConvenience"
+     },
+     {
+      "id": "Park Distance Control",
+      "categoryName": "Comfort & Convenience",
+      "categoryId": "comfortAndConvenience"
+     },
+     {
+      "id": "Parking assist system camera",
+      "categoryName": "Comfort & Convenience",
+      "categoryId": "comfortAndConvenience"
+     }
+    ],
+    "entertainmentAndMedia": [
+     {
+      "id": "Digital radio",
+      "categoryName": "Entertainment & Media",
+      "categoryId": "entertainmentAndMedia"
+     }
+    ],
+    "extras": [
+     {
+      "id": "Alloy wheels",
+      "categoryName": "Extras",
+      "categoryId": "extras"
+     },
+     {
+      "id": "Awning",
+      "categoryName": "Extras",
+      "categoryId": "extras"
+     },
+     {
+      "id": "Bath",
+      "categoryName": "Extras",
+      "categoryId": "extras"
+     },
+     {
+      "id": "WC"
+     },
+     {
+      "id": "Auxiliary heating"
+     }
+    ],
+    "safetyAndSecurity": [
+     {
+      "id": "Fog lights",
+      "categoryName": "Safety & Security",
+      "categoryId": "safetyAndSecurity"
+     }
+    ]
+   },
+   "rawData": {
+    "totalLength": {
+     "raw": 5990,
+     "formatted": "5,990 mm"
+    }
+   }
+  }
+ }
+}

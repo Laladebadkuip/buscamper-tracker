@@ -1,0 +1,170 @@
+{
+ "totalResultCount": 3,
+ "maxAllowedPageNumber": 1,
+ "searchRequest": {
+  "attributesById": [
+   11538
+  ],
+  "pagination": {
+   "offset": 0,
+   "limit": 30
+  }
+ },
+ "listings": [
+  {
+   "priorityProduct": "NONE",
+   "categoryId": 2925,
+   "verticals": [
+    "automotive",
+    "caravans_and_camping",
+    "campers"
+   ],
+   "itemId": "m2000000001",
+   "title": "Weinsberg CaraTour 540 MQ",
+   "description": "Weinsberg caratour",
+   "categorySpecificDescription": "Weinsberg caratour",
+   "priceInfo": {
+    "priceCents": 5350000,
+    "priceType": "FIXED"
+   },
+   "location": {
+    "cityName": "Voorbeeldstad",
+    "countryName": "België",
+    "abroad": false
+   },
+   "date": "29 dec 26",
+   "sellerInformation": {
+    "sellerId": 1,
+    "sellerName": "Voorbeeld Mobilhomes"
+   },
+   "traits": [
+    "DEALER_ACCESS"
+   ],
+   "pictures": [
+    {
+     "largeUrl": "https://images.2dehands.com/api/v1/voorbeeld/2000000001?rule=ecg_mp_eps$_83.jpg"
+    }
+   ],
+   "attributes": [
+    {
+     "key": "constructionYear",
+     "value": "2025",
+     "values": [
+      "2025"
+     ]
+    },
+    {
+     "key": "mileage",
+     "value": "5900",
+     "values": [
+      "5900"
+     ]
+    }
+   ],
+   "extendedAttributes": [
+    {
+     "key": "brand",
+     "value": "Weinsberg",
+     "values": [
+      "Weinsberg"
+     ]
+    },
+    {
+     "key": "numberOfSleepingPlaces",
+     "value": "Tot en met 2",
+     "values": [
+      "Tot en met 2"
+     ]
+    },
+    {
+     "key": "options",
+     "value": "Douche",
+     "values": [
+      "Douche"
+     ]
+    }
+   ],
+   "vipUrl": "/v/caravans-en-kamperen/mobilhomes/m2000000001-weinsberg-caratour"
+  },
+  {
+   "priorityProduct": "NONE",
+   "categoryId": 2925,
+   "verticals": [
+    "automotive",
+    "caravans_and_camping",
+    "campers"
+   ],
+   "itemId": "m2000000002",
+   "title": "Fourgon aménagé",
+   "description": "Prijs zie tekst",
+   "categorySpecificDescription": "Prijs zie tekst",
+   "priceInfo": {
+    "priceCents": 0,
+    "priceType": "SEE_DESCRIPTION"
+   },
+   "location": {
+    "cityName": "Voorbeeldstad",
+    "countryName": null,
+    "abroad": false
+   },
+   "date": "Vandaag",
+   "sellerInformation": {
+    "sellerId": 2,
+    "sellerName": "Luc Fictief"
+   },
+   "traits": [],
+   "pictures": [
+    {
+     "largeUrl": "https://images.2dehands.com/api/v1/voorbeeld/2000000002?rule=ecg_mp_eps$_83.jpg"
+    }
+   ],
+   "attributes": [
+    {
+     "key": "constructionYear",
+     "value": "2022",
+     "values": [
+      "2022"
+     ]
+    }
+   ],
+   "extendedAttributes": [],
+   "vipUrl": "/v/caravans-en-kamperen/mobilhomes/m2000000002-fourgon"
+  },
+  {
+   "priorityProduct": "NONE",
+   "categoryId": 2925,
+   "verticals": [
+    "automotive",
+    "caravans_and_camping",
+    "campers"
+   ],
+   "itemId": "m2000000003",
+   "title": "Camper in het buitenland",
+   "description": "Onbekend land",
+   "categorySpecificDescription": "Onbekend land",
+   "priceInfo": {
+    "priceCents": 4500000,
+    "priceType": "FIXED"
+   },
+   "location": {
+    "cityName": "Voorbeeldstad",
+    "countryName": null,
+    "abroad": true
+   },
+   "date": "Vandaag",
+   "sellerInformation": {
+    "sellerId": 3,
+    "sellerName": "Luc Fictief"
+   },
+   "traits": [],
+   "pictures": [
+    {
+     "largeUrl": "https://images.2dehands.com/api/v1/voorbeeld/2000000003?rule=ecg_mp_eps$_83.jpg"
+    }
+   ],
+   "attributes": [],
+   "extendedAttributes": [],
+   "vipUrl": "/v/caravans-en-kamperen/mobilhomes/m2000000003-camper-buitenland"
+  }
+ ]
+}

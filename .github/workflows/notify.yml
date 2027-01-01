@@ -1,0 +1,52 @@
+name: Meldingen versturen
+
+on:
+  workflow_run:
+    workflows: ["Advertenties verzamelen"]
+    branches: [main]
+    types: [completed]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+# A group of its own. Sharing the collector's group could cancel a waiting scan.
+concurrency:
+  group: web-push
+  cancel-in-progress: false
+
+jobs:
+  notify:
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'workflow_dispatch' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_repository.full_name == github.repository))
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check whether a phone is paired
+        id: pairing
+        env:
+          ENABLED: ${{ secrets.WEB_PUSH != '' }}
+        run: echo "enabled=$ENABLED" >> "$GITHUB_OUTPUT"
+
+      # Only trusted code from main runs here. The data branch is read as JSON.
+      - uses: actions/checkout@v7
+        if: steps.pairing.outputs.enabled == 'true'
+        with:
+          ref: main
+          persist-credentials: false
+
+      - uses: actions/setup-node@v7
+        if: steps.pairing.outputs.enabled == 'true'
+        with:
+          node-version: 24
+          package-manager-cache: false
+
+      - name: Install sender
+        if: steps.pairing.outputs.enabled == 'true'
+        run: npm ci --prefix notifications --ignore-scripts --no-audit --no-fund
+
+      - name: Send alerts
+        if: steps.pairing.outputs.enabled == 'true'
+        env:
+          WEB_PUSH: ${{ secrets.WEB_PUSH }}
+          GH_TOKEN: ${{ github.token }}
+        run: node notifications/send.mjs

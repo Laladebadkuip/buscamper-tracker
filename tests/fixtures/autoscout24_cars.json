@@ -1,0 +1,92 @@
+{
+ "numberOfResults": 1,
+ "numberOfPages": 1,
+ "listings": [
+  {
+   "id": "2a4ae97c-adee-4cb5-b9cb-69a6471a678c",
+   "url": "/offers/volkswagen-t6-1-california-beach-camper-4motion-ahk-eibach-diesel-white-cat_ma74mo75738-2a4ae97c-adee-4cb5-b9cb-69a6471a678c",
+   "vehicle": {
+    "articleType": "Car",
+    "type": "Car",
+    "make": "Volkswagen",
+    "model": "T6.1 California",
+    "modelGroup": "California",
+    "variant": "California Beach",
+    "motorTypeName": "2.0 TDI",
+    "modelId": 75738,
+    "modelVersionInput": "Beach Camper 4Motion AHK Eibach",
+    "modelVersionCustom": null,
+    "subtitle": null,
+    "offerType": "U",
+    "transmission": "Automatic",
+    "fuel": "Diesel",
+    "mileageInKm": "65,987 km",
+    "engineDisplacementInCCM": "1,968 cc",
+    "isCurrentlyDamaged": false
+   },
+   "tracking": {
+    "firstRegistration": "07-2023",
+    "fuelType": "d",
+    "imageContent": "no-placeholder|0.2807944074556543",
+    "isSmyleEligible": "false",
+    "mileage": "65987",
+    "priceLabel": "top-price",
+    "price": "54632",
+    "orderBucket": "0",
+    "modelTaxonomy": "[make_id:74, model_group_id:201563, variant_id:3148, generation_id:2327, motortype_id:10820, trim_id:10860];"
+   },
+   "vehicleDetails": [
+    {
+     "data": "65,987 km",
+     "iconName": "mileage_odometer",
+     "ariaLabel": "Mileage"
+    },
+    {
+     "data": "Automatic",
+     "iconName": "gearbox",
+     "ariaLabel": "Gear"
+    },
+    {
+     "data": "07/2023",
+     "iconName": "calendar",
+     "ariaLabel": "First registration"
+    },
+    {
+     "data": "Diesel",
+     "iconName": "gas_pump",
+     "ariaLabel": "Fuel type"
+    },
+    {
+     "data": "150 kW (204 hp)",
+     "iconName": "speedometer",
+     "ariaLabel": "Power"
+    }
+   ],
+   "images": [
+    "https://prod.pictures.autoscout24.net/listing-images/2a4ae97c-adee-4cb5-b9cb-69a6471a678c_3303ddaa-1867-4395-a2dd-26386428c1f1.jpg/250x188.webp"
+   ],
+   "price": {
+    "priceFormatted": "€ 54,632",
+    "isVatLabelLegallyRequired": false,
+    "priceRaw": 54632,
+    "isConditionalPrice": false
+   },
+   "location": {
+    "countryCode": "DE",
+    "zip": "00000",
+    "city": "Voorbeeldstad",
+    "street": "Voorbeeldstraat 1"
+   },
+   "seller": {
+    "type": "Dealer",
+    "companyName": "Voorbeeld Campers 9",
+    "contactName": "Jan Voorbeeld",
+    "phones": [
+     {
+      "callTo": "+31000000000"
+     }
+    ]
+   }
+  }
+ ]
+}

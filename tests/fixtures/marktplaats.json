@@ -1,0 +1,409 @@
+{
+ "totalResultCount": 6,
+ "maxAllowedPageNumber": 1,
+ "searchRequest": {
+  "attributesById": [
+   11538
+  ],
+  "pagination": {
+   "offset": 0,
+   "limit": 30
+  }
+ },
+ "listings": [
+  {
+   "priorityProduct": "DAGTOPPER",
+   "categoryId": 2925,
+   "verticals": [
+    "automotive",
+    "caravans_and_camping",
+    "campers"
+   ],
+   "itemId": "m1000000001",
+   "title": "Hymer Free 540 | 2023 | Automaat",
+   "description": "Hymer free 540 op fiat ducato, lengte 541 cm",
+   "categorySpecificDescription": "met dwarsbed achterin en hefdak, direct leverbaar...",
+   "priceInfo": {
+    "priceCents": 6895000,
+    "priceType": "FIXED"
+   },
+   "location": {
+    "cityName": "Voorbeeldstad",
+    "countryName": "Nederland",
+    "abroad": false
+   },
+   "date": "Vandaag",
+   "sellerInformation": {
+    "sellerId": 1,
+    "sellerName": "Voorbeeld Campers B.V."
+   },
+   "traits": [
+    "DEALER_ACCESS"
+   ],
+   "pictures": [
+    {
+     "largeUrl": "https://images.marktplaats.com/api/v1/voorbeeld/1000000001?rule=ecg_mp_eps$_83.jpg"
+    }
+   ],
+   "attributes": [
+    {
+     "key": "constructionYear",
+     "value": "2023",
+     "values": [
+      "2023"
+     ]
+    },
+    {
+     "key": "mileage",
+     "value": "21500",
+     "values": [
+      "21500"
+     ]
+    },
+    {
+     "key": "bodyLength",
+     "value": "5 tot 6 meter",
+     "values": [
+      "5 tot 6 meter"
+     ]
+    }
+   ],
+   "extendedAttributes": [
+    {
+     "key": "type",
+     "value": "Buscamper of Camperbus",
+     "values": [
+      "Buscamper of Camperbus"
+     ]
+    },
+    {
+     "key": "brand",
+     "value": "Hymer",
+     "values": [
+      "Hymer"
+     ]
+    },
+    {
+     "key": "engineBrand",
+     "value": "Fiat",
+     "values": [
+      "Fiat"
+     ]
+    },
+    {
+     "key": "fuel",
+     "value": "Diesel",
+     "values": [
+      "Diesel"
+     ]
+    },
+    {
+     "key": "transmission",
+     "value": "Automaat",
+     "values": [
+      "Automaat"
+     ]
+    },
+    {
+     "key": "numberOfSleepingPlaces",
+     "value": "Tot en met 4",
+     "values": [
+      "Tot en met 4"
+     ]
+    },
+    {
+     "key": "toilet",
+     "value": "Cassettetoilet",
+     "values": [
+      "Cassettetoilet"
+     ]
+    },
+    {
+     "key": "heating",
+     "value": "Ringverwarming",
+     "values": [
+      "Ringverwarming"
+     ]
+    },
+    {
+     "key": "options",
+     "value": "Boiler",
+     "values": [
+      "Boiler",
+      "Douche",
+      "Koelkast"
+     ]
+    },
+    {
+     "key": "exterior",
+     "value": "Luifel",
+     "values": [
+      "Luifel",
+      "Hefdak"
+     ]
+    },
+    {
+     "key": "advertiser",
+     "value": "Bedrijf",
+     "values": [
+      "Bedrijf"
+     ]
+    }
+   ],
+   "vipUrl": "/v/caravans-en-kamperen/campers/m1000000001-hymer-free-540"
+  },
+  {
+   "priorityProduct": "NONE",
+   "categoryId": 2925,
+   "verticals": [
+    "automotive",
+    "caravans_and_camping",
+    "campers"
+   ],
+   "itemId": "m1000000002",
+   "title": "Zelfbouw buscamper Peugeot Boxer",
+   "description": "Zelf gebouwd, bel Jan Voorbeeld op 06-00000000",
+   "categorySpecificDescription": "Zelf gebouwd, bel Jan Voorbeeld op 06-00000000",
+   "priceInfo": {
+    "priceCents": 2495000,
+    "priceType": "MIN_BID"
+   },
+   "location": {
+    "cityName": "Voorbeeldstad",
+    "countryName": "Nederland",
+    "abroad": false
+   },
+   "date": "30 dec 26",
+   "sellerInformation": {
+    "sellerId": 2,
+    "sellerName": "Jan Voorbeeld"
+   },
+   "traits": [],
+   "pictures": [],
+   "attributes": [
+    {
+     "key": "mileage",
+     "value": "1",
+     "values": [
+      "1"
+     ]
+    }
+   ],
+   "extendedAttributes": [
+    {
+     "key": "brand",
+     "value": "Overige merken",
+     "values": [
+      "Overige merken"
+     ]
+    },
+    {
+     "key": "numberOfSleepingPlaces",
+     "value": "Meer dan 6",
+     "values": [
+      "Meer dan 6"
+     ]
+    },
+    {
+     "key": "advertiser",
+     "value": "Particulier",
+     "values": [
+      "Particulier"
+     ]
+    }
+   ],
+   "vipUrl": "/v/caravans-en-kamperen/campers/m1000000002-zelfbouw-buscamper"
+  },
+  {
+   "priorityProduct": "NONE",
+   "categoryId": 2925,
+   "verticals": [
+    "automotive",
+    "caravans_and_camping",
+    "campers"
+   ],
+   "itemId": "m1000000003",
+   "title": "Volkswagen California, bieden",
+   "description": "Bieden",
+   "categorySpecificDescription": "Bieden",
+   "priceInfo": {
+    "priceCents": 0,
+    "priceType": "FAST_BID"
+   },
+   "location": {
+    "cityName": "Voorbeeldstad",
+    "countryName": "Nederland",
+    "abroad": false
+   },
+   "date": "30 dec 26",
+   "sellerInformation": {
+    "sellerId": 3,
+    "sellerName": "Piet Fictief"
+   },
+   "traits": [],
+   "pictures": [
+    {
+     "largeUrl": "https://images.marktplaats.com/api/v1/voorbeeld/1000000003?rule=ecg_mp_eps$_83.jpg"
+    }
+   ],
+   "attributes": [
+    {
+     "key": "constructionYear",
+     "value": "2021",
+     "values": [
+      "2021"
+     ]
+    },
+    {
+     "key": "mileage",
+     "value": "64000",
+     "values": [
+      "64000"
+     ]
+    }
+   ],
+   "extendedAttributes": [
+    {
+     "key": "brand",
+     "value": "Volkswagen",
+     "values": [
+      "Volkswagen"
+     ]
+    }
+   ],
+   "vipUrl": "/v/caravans-en-kamperen/campers/m1000000003-volkswagen-california"
+  },
+  {
+   "priorityProduct": "NONE",
+   "categoryId": 2925,
+   "verticals": [
+    "automotive",
+    "caravans_and_camping",
+    "campers"
+   ],
+   "itemId": "m1000000004",
+   "title": "Pössl 2WIN 2014",
+   "description": "Oudere buscamper",
+   "categorySpecificDescription": "Oudere buscamper",
+   "priceInfo": {
+    "priceCents": 3100000,
+    "priceType": "FIXED"
+   },
+   "location": {
+    "cityName": "Voorbeeldstad",
+    "countryName": "Nederland",
+    "abroad": false
+   },
+   "date": "Vandaag",
+   "sellerInformation": {
+    "sellerId": 4,
+    "sellerName": "Voorbeeld Campers B.V."
+   },
+   "traits": [],
+   "pictures": [
+    {
+     "largeUrl": "https://images.marktplaats.com/api/v1/voorbeeld/1000000004?rule=ecg_mp_eps$_83.jpg"
+    }
+   ],
+   "attributes": [
+    {
+     "key": "constructionYear",
+     "value": "2014",
+     "values": [
+      "2014"
+     ]
+    }
+   ],
+   "extendedAttributes": [],
+   "vipUrl": "/v/caravans-en-kamperen/campers/m1000000004-possl-2win"
+  },
+  {
+   "priorityProduct": "NONE",
+   "categoryId": 2925,
+   "verticals": [
+    "automotive",
+    "caravans_and_camping",
+    "campers"
+   ],
+   "itemId": "m1000000005",
+   "title": "Hymer Grand Canyon S 4x4",
+   "description": "Te duur",
+   "categorySpecificDescription": "Te duur",
+   "priceInfo": {
+    "priceCents": 11795000,
+    "priceType": "FIXED"
+   },
+   "location": {
+    "cityName": "Voorbeeldstad",
+    "countryName": "Nederland",
+    "abroad": false
+   },
+   "date": "Vandaag",
+   "sellerInformation": {
+    "sellerId": 5,
+    "sellerName": "Voorbeeld Campers B.V."
+   },
+   "traits": [],
+   "pictures": [
+    {
+     "largeUrl": "https://images.marktplaats.com/api/v1/voorbeeld/1000000005?rule=ecg_mp_eps$_83.jpg"
+    }
+   ],
+   "attributes": [
+    {
+     "key": "constructionYear",
+     "value": "2022",
+     "values": [
+      "2022"
+     ]
+    }
+   ],
+   "extendedAttributes": [],
+   "vipUrl": "/v/caravans-en-kamperen/campers/m1000000005-hymer-grand-canyon"
+  },
+  {
+   "priorityProduct": "NONE",
+   "categoryId": 2925,
+   "verticals": [
+    "automotive",
+    "caravans_and_camping",
+    "campers"
+   ],
+   "itemId": "m1000000006",
+   "title": "Camper uit Frankrijk",
+   "description": "Staat in Frankrijk",
+   "categorySpecificDescription": "Staat in Frankrijk",
+   "priceInfo": {
+    "priceCents": 4000000,
+    "priceType": "FIXED"
+   },
+   "location": {
+    "cityName": "Voorbeeldstad",
+    "countryName": "Frankrijk",
+    "abroad": true
+   },
+   "date": "Vandaag",
+   "sellerInformation": {
+    "sellerId": 6,
+    "sellerName": "Anne Fictief"
+   },
+   "traits": [],
+   "pictures": [
+    {
+     "largeUrl": "https://images.marktplaats.com/api/v1/voorbeeld/1000000006?rule=ecg_mp_eps$_83.jpg"
+    }
+   ],
+   "attributes": [
+    {
+     "key": "constructionYear",
+     "value": "2020",
+     "values": [
+      "2020"
+     ]
+    }
+   ],
+   "extendedAttributes": [],
+   "vipUrl": "/v/caravans-en-kamperen/campers/m1000000006-camper-frankrijk"
+  }
+ ]
+}
