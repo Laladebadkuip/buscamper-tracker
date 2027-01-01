@@ -580,6 +580,11 @@ _SMALL_VANS = {"Caddy", "California", "T7", "T6.1", "T6", "Transporter", "Multiv
                "Marco Polo", "Vito", "V-Klasse", "Viano", "EQV", "Trafic", "Kangoo", "Vivaro", "Zafira Life", "NV200", "NV300", "Primastar", "Proace",
                "Talento", "Scudo", "Doblo", "Jumpy", "SpaceTourer", "Berlingo", "Expert", "Traveller"}
 
+# Dealers also file ordinary vans under "Camper: Panel van". These models and words point to a work van or a people carrier.
+_VAN_BODY = _rx(r"panel ?van|kastenwagen")
+_WORK_VAN = _rx(r"\b(?:kangoo|express|doblo|scudo|jumpy|expert|berlingo|partner|combo|caddy cargo|citan|rapid|kasten|cargo|sortimo|trennwand"
+                r"|werkstatt\w*|rollstuhl\w*|kuhl(?:wagen|kasten|fahrzeug)|pritsche|doka)\b")
+
 
 def _is_junk(raw, title, own):
     """Parts, rentals and wanted ads."""
@@ -630,6 +635,10 @@ def _camper_type(raw, title, head, own, conv, van_make, van_label, van_in_head):
         return "other"
     if is_other or (other_word and not is_bus and not bus_word):
         return "other"   # a model or title this explicit beats a wrongly chosen category
+    if body_bus and not (conv or sign or bus_word) and _VAN_BODY.search(body) and _WORK_VAN.search(title):
+        bare_own = _BARE.sub(" ", own)
+        if not (raw.get("beds") or _SIGN.search(bare_own) or any(rx.search(bare_own) for rx in _EQUIP)):
+            return "other"
     if body_bus or is_bus:
         return "bus"
     if bus_word:

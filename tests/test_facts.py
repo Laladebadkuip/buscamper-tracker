@@ -266,6 +266,18 @@ class Facts(unittest.TestCase):
         self.expect(got, dict(toilet=1, shower=0, beds=2, seats=4, gear="automaat", fuel="diesel"), "site")
         self.expect(ad("Buscamper", fuel="Elektro/Benzin"), dict(fuel="hybride"), "hybrid")
 
+    def test_ordinary_vans_in_the_camper_section(self):
+        def kind(title, description="", **kw):
+            return facts.enrich(make_listing("autoscout24", 1, "https://example.test/1", title, 30000, description=description,
+                                                  **{"body": "Camper: Panel van", **kw}))["camper_type"]
+        for title in ("Fiat Doblo", "Renault Kangoo Rapid Advance L1", "Volkswagen Transporter Kasten AHK"):
+            self.assertEqual(kind(title), "other", title)
+        for title in ("Peugeot Traveller", "Fiat Ducato", "Opel Combo Camping", "Pössl Kasten"):
+            self.assertEqual(kind(title), "bus", title)
+        self.assertEqual(kind("Renault Kangoo", beds=2), "bus")
+        self.assertEqual(kind("Renault Kangoo", "Ausgebaut als Camper mit Bett"), "bus")
+        self.assertEqual(kind("Renault Kangoo", body="Buscamper of Camperbus"), "bus")
+
     def test_silent_advert_stays_unknown(self):
         got = ad("Camper te koop")
         self.expect(got, dict(camper_type="unknown", base="", converter="", brands=[], model="", length_cm=None, length_est=0, roof="", toilet=None,

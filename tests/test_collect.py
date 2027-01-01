@@ -290,7 +290,7 @@ class Scan(Case):
 
     def test_old_vans_and_dummy_prices(self):
         site = Site(ads=[ad(1, year=None, price=2500), ad(2, year=None, price=60000), ad(3, price=1),
-                         ad(4, year=None, price=None), ad(5, price=9000), ad(6, year=None, price=1)])
+                         ad(4, year=None, price=None), ad(5, price=9000), ad(6, year=None, price=1), ad(7, year=2026, price=2500)])
         for hours in (0, 1):
             out = self.run_at(hours, site)
             self.assertEqual({k: v["price"] for k, v in out.items()},

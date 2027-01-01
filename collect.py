@@ -36,6 +36,7 @@ MANY = 5                    # an empty result after this many adverts is a fault
 # Together well within the 25 minutes of .github/workflows/collect.yml.
 SEARCH_TIME = 12 * 60
 DUMMY_PRICE = 2000           # a buscamper from 2020 never costs less: the seller typed 1 euro or sells a part
+PART_PRICE = 7500            # from DUMMY_PRICE up to this it is an accessory or a part
 OLD_PRICE = 15000            # below this an advert without a build year is an old van
 DETAILS_TIME = 6 * 60
 DETAILS_PER_SITE = 40
@@ -256,11 +257,12 @@ class Collector:
         item = self.facts.enrich(merge(raw, details))
         if item.get("price") and item["price"] < DUMMY_PRICE:
             item["price"] = None
-        return item, self.keep(item) and not self.old_van(raw, item)
+        return item, self.keep(item) and not self.too_cheap(raw, item)
 
     @staticmethod
-    def old_van(raw, item):
-        return not item.get("year") and 0 < (raw.get("price") or 0) < OLD_PRICE
+    def too_cheap(raw, item):
+        price = raw.get("price") or 0
+        return DUMMY_PRICE <= price < PART_PRICE or (not item.get("year") and 0 < price < OLD_PRICE)
 
     def recheck(self):
         """Apply changed limits and, when facts.py changed, the new rules to every stored advert."""
@@ -271,7 +273,7 @@ class Collector:
                 if changed:
                     item, kept = self.enrich(json.loads(r["raw"]), json.loads(r["details"]))
                     self.store.set_facts(r["id"], item, kept, self.now)
-                elif (kept := self.keep(item := json.loads(r["facts"])) and not self.old_van(json.loads(r["raw"]), item)) != bool(r["kept"]):
+                elif (kept := self.keep(item := json.loads(r["facts"])) and not self.too_cheap(json.loads(r["raw"]), item)) != bool(r["kept"]):
                     self.store.con.execute("UPDATE listings SET kept=? WHERE id=?", (int(kept), r["id"]))
             except Exception:
                 traceback.print_exc()       # one odd advert keeps its old facts
