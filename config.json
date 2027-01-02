@@ -1,0 +1,40 @@
+{
+  "interval": "hour",
+  "limits": {
+    "year_from": 2020,
+    "price_to": 100000,
+    "countries": [
+      "NL",
+      "DE",
+      "BE"
+    ]
+  },
+  "defaults": {
+    "year_from": 2021,
+    "year_to": null,
+    "length_from": 535,
+    "length_to": 550,
+    "km_to": 75000,
+    "price_from": null,
+    "price_to": 75000,
+    "brands": [
+      "Fiat",
+      "Hymer"
+    ],
+    "countries": [],
+    "sources": [],
+    "roof": [],
+    "gear": [],
+    "toilet": false,
+    "shower": false,
+    "heating": false,
+    "solar": false,
+    "beds_from": null,
+    "seats_from": null,
+    "hide_unknown": false
+  },
+  "favorites": [],
+  "pins": [],
+  "edits": {},
+  "alerts": true
+}
