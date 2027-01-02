@@ -82,9 +82,18 @@ class Config(Case):
     def test_defaults_follow_the_contract(self):
         cfg = collect.load_config(self.data)
         self.assertEqual(cfg["limits"], {"year_from": 2020, "price_to": 100000, "countries": ["NL", "DE", "BE"]})
-        self.assertEqual(cfg["defaults"]["brands"], ["Fiat", "Hymer"])
+        self.assertEqual(cfg["defaults"]["brands"], ["Fiat"])
         self.assertEqual((cfg["interval"], cfg["alerts"], cfg["edits"]), ("hour", True, {}))
         self.assertTrue((self.data / "config.json").exists())
+        old = collect.clean_config({"defaults": {"brands": ["Hymer", "Fiat"]}})
+        self.assertEqual(old["defaults"]["brands"], ["Fiat"])
+
+    def test_van_choices(self):
+        either = dict(base="", base_maybe=["Citroën", "Fiat"], converter="Pössl", brands=["Pössl"])
+        hymer = dict(base="Fiat", converter="Hymer", brands=["Fiat", "Hymer"])
+        for item, choice, expected in ((hymer, "Fiat", True), (hymer, "Fiat > Hymer", True), (hymer, "Fiat > -", False), (hymer, "Ford", False),
+                                       (either, "Fiat", None), (either, "Ford", False), (either, "Onbekend > Pössl", True)):
+            self.assertIs(collect.on_van(item, choice), expected, choice)
 
     def test_wrong_values_fall_back_or_raise(self):
         bad = {"interval": "minute", "limits": {"year_from": "x", "price_to": 50000}, "favorites": ["a:1", "a:1"], "alerts": 1}

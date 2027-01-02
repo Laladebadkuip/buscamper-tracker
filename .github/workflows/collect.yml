@@ -5,7 +5,7 @@ on:
     - cron: "17 * * * *"              # the top of the hour is busy and often starts late
   push:
     branches: [main]
-    paths: ["collect.py", "store.py", "grouping.py", "facts*.py", "docs/model-lengths.json", "sources/**", "requirements.txt",
+    paths: ["collect.py", "store.py", "grouping.py", "facts*.py", "docs/model-lengths.json", "docs/model-bases.json", "sources/**", "requirements.txt",
             ".github/workflows/collect.yml"]
   workflow_dispatch:
     inputs:

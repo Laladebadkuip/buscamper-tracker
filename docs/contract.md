@@ -29,6 +29,7 @@ roof, beds, seats, toilet, shower, heating, solar.
 
 - camper_type: "bus" | "other" | "unknown"   ("other" = semi-integrated, alcove, integrated, caravan, parts, rental ad, bare van)
 - base: van make ("Fiat", "Volkswagen", ...) or ""       converter: ("Hymer", "Pössl", ...) or ""
+- base_maybe: when base is "", the vans this model is built on (docs/model-bases.json). One name = almost certain, several = one of these
 - brands: unique list of base + converter (+ make)       model: short model name or ""
 - length_cm: int or None; length_est: 1 when derived from a known model length, else 0
 - roof: "hefdak" | "hoogdak" | "hoogdak_hefdak" | "standaard" | ""
@@ -45,9 +46,11 @@ roof, beds, seats, toilet, shower, heating, solar.
      "favorites": [ids], "pins": [ids], "edits": {"<id>": {"length_cm": 541, ...}}, "alerts": true}
 
 `<filters>` = {"year_from": 2022, "year_to": null, "length_from": 530, "length_to": 550, "km_to": 75000,
-"price_from": null, "price_to": 100000, "brands": ["Fiat","Hymer"], "countries": [], "sources": [], "roof": [],
+"price_from": null, "price_to": 100000, "brands": ["Fiat"], "countries": [], "sources": [], "roof": [],
 "gear": [], "toilet": false, "shower": false, "heating": false, "solar": false, "beds_from": null, "seats_from": null,
 "hide_unknown": false}. An empty list, null or false means no restriction.
+`brands` is ordered by van: "Fiat" = everything built on a Fiat, "Fiat > Hymer" = only Hymer on Fiat, "Fiat > -" = no camper
+brand named, "Onbekend" = van not known. An advert whose van may be a Fiat counts as unknown, so it stays visible.
 
 `static/filters.js` (works in the browser as `window.Filters` and in Node through module.exports) holds
 `DEFAULTS`, `matches(listing, filters)` and `unknowns(listing, filters)` (names of active filters the advert says nothing

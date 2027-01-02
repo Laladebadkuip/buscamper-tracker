@@ -1,0 +1,729 @@
+{
+ "Adria": [
+  "Fiat",
+  "Citroën"
+ ],
+ "Adria|Twin": [
+  "Fiat",
+  "Citroën"
+ ],
+ "Adria|Twin 600": [
+  "Fiat",
+  "Citroën"
+ ],
+ "Adria|Twin 640": [
+  "Fiat",
+  "Citroën"
+ ],
+ "Benimar": [
+  "Fiat"
+ ],
+ "Benimar|Benivan": [
+  "Fiat"
+ ],
+ "Bürstner": [
+  "Fiat",
+  "Ford",
+  "Citroën",
+  "Renault"
+ ],
+ "Bürstner|B66": [
+  "Fiat"
+ ],
+ "Bürstner|Campeo": [
+  "Fiat",
+  "Citroën"
+ ],
+ "Bürstner|Campeo 540": [
+  "Citroën"
+ ],
+ "Bürstner|Campeo 600": [
+  "Fiat",
+  "Citroën"
+ ],
+ "Bürstner|Campeo C": [
+  "Fiat",
+  "Citroën"
+ ],
+ "Bürstner|Campeo C 600": [
+  "Fiat",
+  "Citroën"
+ ],
+ "Bürstner|Campeo C 640": [
+  "Fiat",
+  "Citroën"
+ ],
+ "Bürstner|Copa": [
+  "Ford"
+ ],
+ "Bürstner|Copa C500": [
+  "Ford"
+ ],
+ "Bürstner|Copa C530": [
+  "Ford"
+ ],
+ "Bürstner|Delfin C": [
+  "Renault"
+ ],
+ "Bürstner|Delfin C 621": [
+  "Renault"
+ ],
+ "Bürstner|Eliseo C": [
+  "Fiat"
+ ],
+ "Bürstner|Eliseo C 540": [
+  "Fiat"
+ ],
+ "Bürstner|Eliseo C 602": [
+  "Fiat"
+ ],
+ "Bürstner|Eliseo C 642": [
+  "Fiat"
+ ],
+ "Bürstner|Habiton": [
+  "Mercedes"
+ ],
+ "Bürstner|Lineo C": [
+  "Ford"
+ ],
+ "Bürstner|Lineo C 550": [
+  "Ford"
+ ],
+ "Bürstner|Lineo C 590": [
+  "Ford"
+ ],
+ "Bürstner|Papillon": [
+  "Citroën"
+ ],
+ "Bürstner|Playa": [
+  "Renault"
+ ],
+ "Carado": [
+  "Fiat",
+  "Peugeot"
+ ],
+ "Carado|CV": [
+  "Fiat",
+  "Peugeot"
+ ],
+ "Carado|CV 540": [
+  "Fiat"
+ ],
+ "Carado|CV 541": [
+  "Fiat"
+ ],
+ "Carado|CV 600": [
+  "Fiat",
+  "Peugeot"
+ ],
+ "Carado|CV 602": [
+  "Fiat"
+ ],
+ "Carado|CV 640": [
+  "Fiat",
+  "Peugeot"
+ ],
+ "Carthago|Malibu Van": [
+  "Fiat"
+ ],
+ "Carthago|Malibu Van 640": [
+  "Fiat"
+ ],
+ "Challenger": [
+  "Fiat"
+ ],
+ "Challenger|V114": [
+  "Fiat"
+ ],
+ "Chausson": [
+  "Fiat",
+  "Citroën"
+ ],
+ "Chausson|V594": [
+  "Fiat",
+  "Citroën"
+ ],
+ "Chausson|V697": [
+  "Fiat"
+ ],
+ "Clever": [
+  "Citroën",
+  "Fiat"
+ ],
+ "Clever|Celebration": [
+  "Citroën"
+ ],
+ "Clever|Drive": [
+  "Citroën"
+ ],
+ "Clever|Runner": [
+  "Citroën"
+ ],
+ "Crosscamp": [
+  "Opel",
+  "Peugeot",
+  "Toyota",
+  "Fiat"
+ ],
+ "Crosscamp|Flex": [
+  "Opel",
+  "Toyota"
+ ],
+ "Crosscamp|Full": [
+  "Opel",
+  "Fiat"
+ ],
+ "Crosscamp|Lite": [
+  "Opel",
+  "Ford"
+ ],
+ "Dethleffs": [
+  "Fiat",
+  "Ford",
+  "Volkswagen"
+ ],
+ "Dethleffs|Crosscamp": [
+  "Toyota",
+  "Fiat",
+  "Opel"
+ ],
+ "Dethleffs|Globetrail": [
+  "Fiat",
+  "Volkswagen"
+ ],
+ "Dethleffs|Globetrail 540": [
+  "Fiat",
+  "Citroën"
+ ],
+ "Dethleffs|Globetrail 590": [
+  "Ford"
+ ],
+ "Dethleffs|Globetrail 600": [
+  "Fiat",
+  "Volkswagen"
+ ],
+ "Dethleffs|Globetrail 640": [
+  "Fiat"
+ ],
+ "Dethleffs|Globevan": [
+  "Ford"
+ ],
+ "Dreamer": [
+  "Ford",
+  "Fiat"
+ ],
+ "Dreamer|Select": [
+  "Ford",
+  "Fiat"
+ ],
+ "Etrusco": [
+  "Fiat",
+  "Ford"
+ ],
+ "Etrusco|CV": [
+  "Fiat",
+  "Ford"
+ ],
+ "Etrusco|CV 600": [
+  "Fiat",
+  "Ford"
+ ],
+ "Etrusco|CV 640": [
+  "Fiat"
+ ],
+ "Eura Mobil": [
+  "Fiat"
+ ],
+ "Eura Mobil|V635": [
+  "Fiat"
+ ],
+ "Eura Mobil|Van": [
+  "Fiat"
+ ],
+ "Eura Mobil|Van 635": [
+  "Fiat"
+ ],
+ "Forster": [
+  "Fiat",
+  "Citroën"
+ ],
+ "Forster|636": [
+  "Citroën",
+  "Fiat"
+ ],
+ "Globecar": [
+  "Citroën",
+  "Fiat"
+ ],
+ "Globecar|Globescout": [
+  "Citroën"
+ ],
+ "Globecar|Summit": [
+  "Citroën",
+  "Fiat"
+ ],
+ "Globecar|Summit 600": [
+  "Citroën",
+  "Fiat"
+ ],
+ "Hobby": [
+  "Citroën",
+  "Fiat",
+  "Volkswagen"
+ ],
+ "Hobby|Maxia Van": [
+  "Volkswagen"
+ ],
+ "Hobby|Maxia Van 680": [
+  "Volkswagen"
+ ],
+ "Hobby|Ontour Van": [
+  "Citroën"
+ ],
+ "Hobby|Ontour Van 600": [
+  "Citroën"
+ ],
+ "Hobby|Ontour Van 640": [
+  "Citroën"
+ ],
+ "Hobby|Vantana": [
+  "Citroën",
+  "Fiat"
+ ],
+ "Hymer": [
+  "Fiat",
+  "Mercedes",
+  "Volkswagen"
+ ],
+ "Hymer|Ayers Rock": [
+  "Fiat"
+ ],
+ "Hymer|Car": [
+  "Volkswagen"
+ ],
+ "Hymer|Car 600": [
+  "Volkswagen"
+ ],
+ "Hymer|Free": [
+  "Fiat",
+  "Mercedes"
+ ],
+ "Hymer|Free 540": [
+  "Fiat"
+ ],
+ "Hymer|Free 600": [
+  "Fiat",
+  "Mercedes"
+ ],
+ "Hymer|Free S": [
+  "Mercedes"
+ ],
+ "Hymer|Free S 600": [
+  "Mercedes"
+ ],
+ "Hymer|Grand Canyon": [
+  "Fiat"
+ ],
+ "Hymer|Grand Canyon S": [
+  "Mercedes"
+ ],
+ "Hymer|Redwood": [
+  "Fiat"
+ ],
+ "Hymer|Redwood 600": [
+  "Fiat"
+ ],
+ "Hymer|Redwood 601": [
+  "Fiat"
+ ],
+ "Hymer|Yellowstone": [
+  "Fiat"
+ ],
+ "Hymer|Yellowstone 602": [
+  "Fiat"
+ ],
+ "Hymer|Yosemite": [
+  "Fiat"
+ ],
+ "Karmann": [
+  "Fiat",
+  "Ford"
+ ],
+ "Karmann|Davis": [
+  "Fiat"
+ ],
+ "Karmann|Dexter": [
+  "Fiat",
+  "Ford"
+ ],
+ "Karmann|Dexter 625": [
+  "Fiat"
+ ],
+ "Karmann|Duncan": [
+  "Ford"
+ ],
+ "Knaus": [
+  "Fiat",
+  "Peugeot",
+  "MAN"
+ ],
+ "Knaus|Boxdrive": [
+  "MAN"
+ ],
+ "Knaus|Boxdrive 680": [
+  "MAN"
+ ],
+ "Knaus|Boxlife": [
+  "Fiat",
+  "Peugeot"
+ ],
+ "Knaus|Boxlife 540": [
+  "Fiat"
+ ],
+ "Knaus|Boxlife 600": [
+  "Fiat",
+  "Peugeot"
+ ],
+ "Knaus|Boxlife 630": [
+  "Fiat"
+ ],
+ "Knaus|Boxstar": [
+  "Fiat",
+  "Peugeot"
+ ],
+ "Knaus|Boxstar 600": [
+  "Fiat",
+  "Peugeot"
+ ],
+ "Knaus|Boxtime": [
+  "Fiat"
+ ],
+ "Knaus|Boxtime 630": [
+  "Fiat"
+ ],
+ "LMC": [
+  "Ford",
+  "Fiat",
+  "Citroën"
+ ],
+ "LMC|Innovan": [
+  "Ford",
+  "Fiat",
+  "Citroën"
+ ],
+ "LMC|Innovan 540": [
+  "Fiat"
+ ],
+ "LMC|Innovan 590": [
+  "Ford"
+ ],
+ "LMC|Innovan 592": [
+  "Ford"
+ ],
+ "LMC|Innovan 600": [
+  "Citroën",
+  "Fiat"
+ ],
+ "LMC|Innovan 640": [
+  "Fiat",
+  "Citroën"
+ ],
+ "La Strada": [
+  "Fiat",
+  "Mercedes"
+ ],
+ "La Strada|Avanti": [
+  "Fiat"
+ ],
+ "Laika": [
+  "Fiat",
+  "Ford"
+ ],
+ "Laika|Ecovip": [
+  "Fiat"
+ ],
+ "Malibu": [
+  "Fiat"
+ ],
+ "Malibu|Diversity": [
+  "Fiat"
+ ],
+ "Malibu|Diversity 600": [
+  "Fiat"
+ ],
+ "Malibu|Diversity 640": [
+  "Fiat"
+ ],
+ "Malibu|Van": [
+  "Fiat"
+ ],
+ "Malibu|Van 540": [
+  "Fiat"
+ ],
+ "Malibu|Van 600": [
+  "Fiat"
+ ],
+ "Malibu|Van 640": [
+  "Fiat"
+ ],
+ "Malibu|Van Charming": [
+  "Fiat"
+ ],
+ "Malibu|Van Charming 600": [
+  "Fiat"
+ ],
+ "Malibu|Van Charming 640": [
+  "Fiat"
+ ],
+ "McLouis": [
+  "Fiat"
+ ],
+ "McLouis|Menfys": [
+  "Fiat"
+ ],
+ "Mooveo": [
+  "Citroën",
+  "Fiat"
+ ],
+ "Mooveo|Van": [
+  "Citroën",
+  "Fiat"
+ ],
+ "Panama": [
+  "Ford",
+  "Peugeot"
+ ],
+ "Pilote": [
+  "Ford",
+  "Fiat",
+  "Citroën",
+  "Renault"
+ ],
+ "Pilote|A603G": [
+  "Ford"
+ ],
+ "Pilote|V600": [
+  "Fiat",
+  "Citroën"
+ ],
+ "Pössl": [
+  "Citroën",
+  "Fiat"
+ ],
+ "Pössl|2Win": [
+  "Citroën",
+  "Fiat"
+ ],
+ "Pössl|2Win Plus": [
+  "Citroën",
+  "Fiat"
+ ],
+ "Pössl|Campster": [
+  "Citroën",
+  "Peugeot"
+ ],
+ "Pössl|Roadcamp": [
+  "Citroën"
+ ],
+ "Pössl|Roadcar": [
+  "Citroën",
+  "Fiat"
+ ],
+ "Pössl|Roadcruiser": [
+  "Citroën",
+  "Fiat"
+ ],
+ "Pössl|Summit": [
+  "Citroën",
+  "Fiat"
+ ],
+ "Pössl|Summit 540": [
+  "Fiat",
+  "Citroën"
+ ],
+ "Pössl|Summit 600": [
+  "Citroën",
+  "Fiat"
+ ],
+ "Pössl|Summit 640": [
+  "Citroën",
+  "Fiat"
+ ],
+ "Pössl|Summit Prime": [
+  "Fiat",
+  "Citroën"
+ ],
+ "Pössl|Summit Prime 640": [
+  "Fiat",
+  "Citroën"
+ ],
+ "Pössl|Summit Shine": [
+  "Citroën",
+  "Fiat"
+ ],
+ "Pössl|Summit Shine 540": [
+  "Fiat",
+  "Citroën"
+ ],
+ "Pössl|Summit Shine 600": [
+  "Citroën",
+  "Fiat"
+ ],
+ "Pössl|Summit Shine 640": [
+  "Citroën",
+  "Fiat"
+ ],
+ "Pössl|Trenta": [
+  "Citroën",
+  "Fiat"
+ ],
+ "Pössl|Trenta 600": [
+  "Citroën",
+  "Fiat"
+ ],
+ "Pössl|Trenta 640": [
+  "Citroën",
+  "Fiat"
+ ],
+ "Pössl|Vanster": [
+  "Citroën"
+ ],
+ "Roadcar": [
+  "Citroën"
+ ],
+ "Roadcar|R600": [
+  "Citroën"
+ ],
+ "Roadcar|R640": [
+  "Citroën"
+ ],
+ "Roadfans": [
+  "Fiat"
+ ],
+ "Roadfans|Hopper": [
+  "Fiat"
+ ],
+ "Roadfans|Hopper 600": [
+  "Fiat"
+ ],
+ "Robeta": [
+  "Fiat",
+  "Citroën"
+ ],
+ "Roller Team": [
+  "Fiat"
+ ],
+ "Roller Team|Livingstone": [
+  "Fiat"
+ ],
+ "Sun Living": [
+  "Fiat",
+  "Citroën",
+  "Ford"
+ ],
+ "Sunlight": [
+  "Fiat",
+  "Peugeot",
+  "Citroën"
+ ],
+ "Sunlight|Cliff": [
+  "Fiat",
+  "Peugeot",
+  "Citroën"
+ ],
+ "Sunlight|Cliff 540": [
+  "Fiat",
+  "Peugeot",
+  "Citroën"
+ ],
+ "Sunlight|Cliff 600": [
+  "Fiat",
+  "Peugeot",
+  "Citroën"
+ ],
+ "Sunlight|Cliff 602": [
+  "Fiat"
+ ],
+ "Sunlight|Cliff 640": [
+  "Fiat",
+  "Peugeot"
+ ],
+ "VanTourer": [
+  "Fiat",
+  "Peugeot",
+  "Mercedes",
+  "Ford"
+ ],
+ "VanTourer|540": [
+  "Fiat"
+ ],
+ "VanTourer|600": [
+  "Fiat",
+  "Peugeot",
+  "Ford"
+ ],
+ "VanTourer|630": [
+  "Fiat"
+ ],
+ "VanTourer|Urban": [
+  "Mercedes"
+ ],
+ "Weinsberg": [
+  "Fiat",
+  "Ford"
+ ],
+ "Weinsberg|CaraBus": [
+  "Fiat",
+  "Ford"
+ ],
+ "Weinsberg|CaraBus 540": [
+  "Fiat"
+ ],
+ "Weinsberg|CaraBus 600": [
+  "Fiat",
+  "Ford"
+ ],
+ "Weinsberg|CaraBus 630": [
+  "Fiat"
+ ],
+ "Weinsberg|CaraLife": [
+  "Fiat"
+ ],
+ "Weinsberg|CaraLife 630": [
+  "Fiat"
+ ],
+ "Weinsberg|CaraTour": [
+  "Fiat",
+  "Ford",
+  "Peugeot"
+ ],
+ "Weinsberg|CaraTour 600": [
+  "Fiat",
+  "Ford",
+  "Peugeot"
+ ],
+ "Westfalia": [
+  "Ford",
+  "Volkswagen",
+  "Fiat",
+  "Mercedes"
+ ],
+ "Westfalia|Club Joker": [
+  "Ford"
+ ],
+ "Westfalia|Columbus": [
+  "Fiat"
+ ],
+ "Westfalia|Columbus 641": [
+  "Fiat"
+ ],
+ "Westfalia|Kepler": [
+  "Volkswagen"
+ ],
+ "Westfalia|Meridian": [
+  "Ford"
+ ],
+ "Westfalia|Nugget": [
+  "Ford"
+ ]
+}

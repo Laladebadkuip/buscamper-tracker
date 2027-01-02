@@ -32,7 +32,7 @@ SITES = [
 ]
 DEFAULTS = {
     "year_from": 2022, "year_to": None, "length_from": 530, "length_to": 550, "km_to": 75000, "price_from": None,
-    "price_to": 100000, "brands": ["Fiat", "Hymer"], "countries": [], "sources": [], "roof": [], "gear": [],
+    "price_to": 100000, "brands": ["Fiat"], "countries": [], "sources": [], "roof": [], "gear": [],
     "toilet": False, "shower": False, "heating": False, "solar": False, "beds_from": None, "seats_from": None,
     "hide_unknown": False,
 }

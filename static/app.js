@@ -41,6 +41,14 @@ const plural = (n, one, many) => `${nf.format(n)} ${n === 1 ? one : many}`;
 const capital = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 const date = (ts) => new Date(ts * 1000).toLocaleDateString("nl-NL", { day: "numeric", month: "short", year: "numeric" });
 const COUNTRY = { NL: "Nederland", DE: "Duitsland", BE: "België" };
+const STRIPES = { NL: ["#AE1C28", "#FFFFFF", "#21468B"], DE: ["#000000", "#DD0000", "#FFCE00"], BE: ["#000000", "#FDDA24", "#EF3340"] };
+/** Drawn, because Windows shows no flag emoji. */
+function flag(code) {
+  const upright = code === "BE";
+  return STRIPES[code] && h("span", { class: "flag", role: "img", "aria-label": `Te koop in ${countryName(code)}`, title: countryName(code) },
+    svg("svg", { viewBox: "0 0 30 20", "aria-hidden": "true" }, ...STRIPES[code].map((fill, i) => svg("rect", upright
+      ? { x: i * 10, width: 10, height: 20, fill } : { y: (i * 20) / 3, width: 30, height: 20 / 3, fill }))));
+}
 const countryName = (code) => COUNTRY[code] || (code === "XX" ? "Overig land" : code);
 const ROOF = { hefdak: "Hefdak", hoogdak: "Vast hoogdak", hoogdak_hefdak: "Hoogdak met hefdak", standaard: "Standaarddak" };
 const GEAR = { automaat: "Automaat", handgeschakeld: "Handgeschakeld" };
@@ -162,7 +170,7 @@ function withDefaults(config) {
   return {
     ...c, interval: c.interval || "hour",
     limits: { year_from: 2020, price_to: 100000, countries: ["NL", "DE", "BE"], ...c.limits },
-    defaults: { ...clone(Filters.DEFAULTS), ...c.defaults },
+    defaults: Filters.upgrade({ ...clone(Filters.DEFAULTS), ...c.defaults }),
     favorites: c.favorites || [], pins: c.pins || [], edits: c.edits || {}, alerts: c.alerts ?? true,
   };
 }
@@ -212,7 +220,7 @@ const save = (mutate, message) => saveConfig(mutate).then(() => message && toast
 
 /* ---------------------------------------------------- groups of one vehicle */
 const missing = (v) => v == null || v === "";
-const SHARED = ["year", "length_cm", "roof", "gear", "fuel", "beds", "seats", "power_hp", ...Object.keys(EQUIPMENT)];
+const SHARED = ["base", "converter", "year", "length_cm", "roof", "gear", "fuel", "beds", "seats", "power_hp", ...Object.keys(EQUIPMENT)];
 
 /** Adverts of one vehicle complete each other: what one leaves out, another may state. */
 function completed(ad, ads) {
@@ -291,6 +299,13 @@ function parseMetres(text) {
   const n = Number(text.replace(/\s|m/gi, "").replace(",", "."));
   return n > 0 ? Math.round(n < 20 ? n * 100 : n) : NaN;
 }
+/** "Fiat > Hymer" becomes "Hymer op Fiat". */
+function vanName(choice) {
+  const { base, converter } = Filters.splitChoice(choice), unknown = base === Filters.UNKNOWN_VAN;
+  if (!converter) return unknown ? "Basisbus onbekend" : base;
+  if (converter === Filters.NO_CONVERTER) return unknown ? "Basisbus en campermerk onbekend" : `${base} zonder campermerk`;
+  return unknown ? `${converter}, basisbus onbekend` : `${converter} op ${base}`;
+}
 const RANGES = [
   { label: "Prijs", unit: "€", from: "price_from", to: "price_to", parse: digits, show: (v) => nf.format(v), text: euro },
   { label: "Bouwjaar", from: "year_from", to: "year_to", parse: digits, show: String, text: String },
@@ -298,7 +313,7 @@ const RANGES = [
   { label: "Kilometerstand", unit: "km", to: "km_to", parse: digits, show: (v) => nf.format(v), text: km },
 ];
 const CHOICES = [
-  { key: "brands", label: "Merk", hint: "Bus of ombouwer: een Hymer op een Fiat valt onder allebei.", values: (l) => l.brands || [], name: (v) => v, fold: 8 },
+  { key: "brands", label: "Merk", hint: "Per bus waarop de camper is gebouwd. Klap een bus open voor de campermerken.", values: Filters.vanChoices, name: vanName, fold: 8 },
   { key: "roof", label: "Dak", options: Object.keys(ROOF), values: (l) => [l.roof], name: (v) => ROOF[v] || v },
   { key: "gear", label: "Versnellingsbak", options: Object.keys(GEAR), values: (l) => [l.gear], name: (v) => GEAR[v] || v },
   { key: "countries", label: "Land", options: Object.keys(COUNTRY), values: (l) => [l.country], name: (v) => countryName(v) },
@@ -360,7 +375,7 @@ function mountFilters(panel) {
     updates.push((counts) => {
       const picked = S.filters[c.key], tally = counts[c.key];
       const known = c.options || [...new Set(S.groups.flatMap((g) => g.ads.flatMap(c.values)).filter(Boolean))]
-        .sort((a, b) => (c.key === "brands" ? c.total.get(b) - c.total.get(a) : 0) || c.name(a).localeCompare(c.name(b), "nl"));
+        .sort((a, b) => c.name(a).localeCompare(c.name(b), "nl"));
       const all = [...new Set([...known, ...picked])];
       const shown = c.fold && !c.all ? all.filter((v, i) => i < c.fold || picked.includes(v)) : all;
       if (drawn !== JSON.stringify(shown.map(c.name))) {
@@ -380,6 +395,57 @@ function mountFilters(panel) {
       more.textContent = c.all ? "Toon minder" : `Toon alle ${all.length}`;
     });
     return section(c.label, c.hint && h("p", { class: "hint" }, c.hint), box, more);
+  }
+
+  /** The brand filter: vans, with the camper brands built on them underneath. */
+  function vanTree(c) {
+    const box = h("div", { class: "checks" }), opened = new Set(), long = new Set();
+    const more = h("button", { type: "button", class: "text-button", onclick: () => { c.all = !c.all; render(); } });
+    const isIn = (v, base) => Filters.splitChoice(v).base === base;
+    let drawn = "";
+    // A van stands for everything built on it, so it replaces the separate brands below it, and the other way round.
+    const pick = (v, on) => {
+      const { base, converter } = Filters.splitChoice(v);
+      const rest = S.filters.brands.filter((x) => x !== v && !(on && (converter ? x === base : isIn(x, base))));
+      setFilters({ brands: on ? [...rest, v] : rest });
+    };
+    const row = (v, text, toggle) => h("div", { class: toggle ? "van" : "van-brand" },
+      h("label", { class: "check" }, h("input", { type: "checkbox", value: v, onchange: (e) => pick(v, e.target.checked) }),
+        h("span", null, text), h("span", { class: "tally" })), toggle);
+    const expander = (base, open) => h("button", {
+      type: "button", class: "icon-button expand", "aria-expanded": String(open), "aria-label": `Campermerken: ${vanName(base)}`, "data-focus": `van ${base}`,
+      onclick: () => { if (open) opened.delete(base); else opened.add(base); render(); $(`[data-focus="${CSS.escape(`van ${base}`)}"]`, box)?.focus(); },
+    }, icon("chevron"));
+    updates.push((counts) => {
+      const picked = S.filters.brands, tally = counts.brands, total = (v) => c.total.get(v) || 0;
+      const last = (v) => [Filters.UNKNOWN_VAN, Filters.NO_CONVERTER].includes(Filters.splitChoice(v).converter ?? v);
+      const order = (a, b) => last(a) - last(b) || total(b) - total(a) || a.localeCompare(b, "nl");
+      const choices = [...new Set([...c.total.keys(), ...picked])];
+      const bases = choices.filter((v) => !Filters.splitChoice(v).converter).sort(order);
+      const shown = bases.filter((v, i) => c.all || i < c.fold || last(v) || picked.some((p) => isIn(p, v)));
+      const rows = shown.map((base) => {
+        const open = opened.has(base), brands = open ? choices.filter((v) => v !== base && isIn(v, base)).sort(order) : [];
+        const some = long.has(base) ? brands : brands.filter((v, i) => i < 10 || picked.includes(v));
+        return { base, open, some, hidden: brands.length - some.length };
+      });
+      if (drawn !== JSON.stringify(rows)) {
+        drawn = JSON.stringify(rows);
+        box.replaceChildren(...rows.flatMap(({ base, open, some, hidden }) => [
+          row(base, vanName(base), expander(base, open)),
+          ...some.map((v) => { const { converter } = Filters.splitChoice(v); return row(v, converter === Filters.NO_CONVERTER ? "Geen campermerk genoemd" : converter); }),
+          hidden > 0 && h("button", { type: "button", class: "text-button van-brand", onclick: () => { long.add(base); render(); } }, `Nog ${plural(hidden, "merk", "merken")}`),
+        ].filter(Boolean)));
+      }
+      for (const label of box.querySelectorAll(".check")) {
+        const input = $("input", label);
+        input.checked = picked.includes(input.value);
+        input.indeterminate = !input.checked && picked.some((v) => v !== input.value && Filters.splitChoice(v).base === input.value);
+        $(".tally", label).textContent = nf.format(tally.get(input.value) || 0);
+      }
+      more.hidden = !c.all && shown.length === bases.length || bases.length <= c.fold;
+      more.textContent = c.all ? "Toon minder" : `Toon alle ${bases.length}`;
+    });
+    return section(c.label, h("p", { class: "hint" }, c.hint), box, more);
   }
 
   function toggle(key, label) {
@@ -408,7 +474,7 @@ function mountFilters(panel) {
   });
 
   const [price, year, size, distance] = RANGES.map(range);
-  const [brands, roof, gear, countries, sources] = CHOICES.map(choice);
+  const [brands, roof, gear, countries, sources] = CHOICES.map((c) => (c.key === "brands" ? vanTree(c) : choice(c)));
   panel.replaceChildren(
     h("div", { class: "filter-actions" }, reset, clear),
     brands, price, year, size, distance, roof,
@@ -480,7 +546,7 @@ function card({ group, lead: l, others }) {
   picture.addEventListener("click", show);
   return h("article", { class: group.sold ? "card sold" : "card" },
     picture,
-    h("div", { class: "tags" }, group.sold && h("span", { class: "tag" }, "Verkocht of verwijderd"), group.fresh && h("span", { class: "tag new" }, "Nieuw")),
+    h("div", { class: "tags" }, flag(l.country), group.sold && h("span", { class: "tag" }, "Verkocht of verwijderd"), group.fresh && h("span", { class: "tag new" }, "Nieuw")),
     h("div", { class: "marks" }, markButton(group, "pins"), markButton(group, "favorites")),
     h("div", { class: "card-body" },
       h("h3", null, h("button", { type: "button", class: "title", "data-focus": `title ${group.id}`, onclick: show }, l.name || l.title)),
@@ -681,6 +747,10 @@ function lineChart(box, points, { label, step = false, until = 0, tip = () => ""
 }
 
 /* ------------------------------------------------------------------ detail */
+function vanFact(l) {
+  const on = Filters.vans(l);
+  return l.base || (on.length === 1 ? `waarschijnlijk ${on[0]} (op basis van het model)` : on.length ? `onbekend, kan zijn: ${on.join(", ")}` : null);
+}
 function openDetail(groupId, adId) {
   const group = S.groups.find((g) => g.id === groupId);
   const l = group?.ads.find((a) => a.id === adId) || group?.ads[0];
@@ -689,7 +759,7 @@ function openDetail(groupId, adId) {
   S.detail = group.id;
   const yesNo = (v) => (v == null ? null : v ? "Ja" : "Nee");
   const facts = [
-    ["Merk", (l.brands || []).join(", ")], ["Bouwjaar", l.year], ["Kilometerstand", l.mileage == null ? null : km(l.mileage)],
+    ["Campermerk", l.converter], ["Basisbus", vanFact(l)], ["Bouwjaar", l.year], ["Kilometerstand", l.mileage == null ? null : km(l.mileage)],
     ["Lengte", l.length_cm ? length(l) + (l.length_est ? " (geschat op basis van het model)" : "") : null], ["Dak", ROOF[l.roof]], ["Versnellingsbak", GEAR[l.gear]], ["Brandstof", FUEL[l.fuel]],
     ["Vermogen", l.power_hp && `${l.power_hp} pk`], ["Slaapplaatsen", l.beds], ["Zitplaatsen", l.seats],
     ...Object.entries(EQUIPMENT).map(([key, label]) => [label, yesNo(l[key])]),
@@ -918,7 +988,7 @@ async function loadNow() {
     S.state = { sources: [], stats: [], ...state, listings: (state?.listings || []).filter((l) => l && typeof l.id === "string") };
     // A read that started before a save finished holds older settings.
     if (version === configVersion && !writing) S.base = withDefaults(config || state?.config);
-    if (first) S.filters = { ...clone(S.base.defaults), ...store.get("buscamper_filters") };
+    if (first) S.filters = Filters.upgrade({ ...clone(S.base.defaults), ...store.get("buscamper_filters") });
     if (first) S.config.defaults = S.base.defaults;
     notice();
     showConfig();

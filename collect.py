@@ -74,6 +74,12 @@ def texts(allowed=None, most=100, longest=60, required=False):
     return check
 
 
+def van_brands(v):
+    """"Fiat" or "Fiat > Hymer". The first version started with Fiat and Hymer as two loose brands."""
+    v = texts()(v)
+    return ["Fiat"] if sorted(v) == ["Fiat", "Hymer"] else v
+
+
 def choice(allowed):
     def check(v):
         if not isinstance(v, str) or v not in allowed:
@@ -106,7 +112,7 @@ _year, _price, _length, _few = number(1950, 2100), number(0, 2_000_000), number(
 FILTERS = {
     "year_from": (2022, _year), "year_to": (None, _year), "length_from": (530, _length), "length_to": (550, _length),
     "km_to": (75000, number(0, 2_000_000)), "price_from": (None, _price), "price_to": (100000, _price),
-    "brands": (["Fiat", "Hymer"], texts()), "countries": ([], texts(COUNTRIES)), "sources": ([], texts()),
+    "brands": (["Fiat"], van_brands), "countries": ([], texts(COUNTRIES)), "sources": ([], texts()),
     "roof": ([], texts(("hefdak", "hoogdak", "hoogdak_hefdak", "standaard"))),
     "gear": ([], texts(("automaat", "handgeschakeld"))),
     "toilet": (False, flag), "shower": (False, flag), "heating": (False, flag), "solar": (False, flag),
@@ -223,6 +229,21 @@ def within(item, limits):
             and (not item.get("country") or item["country"] in limits["countries"]))
 
 
+def on_van(item, choice):
+    """True, False or None (unknown) for one choice in the brand filter. Same rules as onVan() in static/filters.js."""
+    base, _, converter = (x.strip().casefold() for x in choice.partition(">"))
+    mine = (item.get("converter") or "").casefold()
+    if converter and (mine if converter == "-" else mine != converter):
+        return False
+    maybe = [b.casefold() for b in ([item["base"]] if item.get("base") else item.get("base_maybe") or [])]
+    if base == "onbekend":
+        return len(maybe) != 1
+    brands = [b.casefold() for b in item.get("brands") or []]
+    if maybe == [base] or not converter and base in brands:
+        return True
+    return None if len(maybe) > 1 and base in maybe or not maybe and (mine or not brands) else False
+
+
 def fits(item, filters):
     """Python version of matches() in static/filters.js, only used to read the most interesting adverts first."""
     f = filters
@@ -232,8 +253,7 @@ def fits(item, filters):
         v = item.get(field)
         if v is not None and (low and f[low] is not None and v < f[low] or high and f[high] is not None and v > f[high]):
             return False
-    have = {b.casefold() for b in item.get("brands") or []}
-    if f["brands"] and have and not have & {b.casefold() for b in f["brands"]}:
+    if f["brands"] and all(on_van(item, choice) is False for choice in f["brands"]):
         return False
     if any(f[k] and item.get(field) and item[field] not in f[k]
            for k, field in (("countries", "country"), ("sources", "source"), ("roof", "roof"), ("gear", "gear"))):

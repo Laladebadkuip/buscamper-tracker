@@ -266,6 +266,14 @@ class Facts(unittest.TestCase):
         self.expect(got, dict(toilet=1, shower=0, beds=2, seats=4, gear="automaat", fuel="diesel"), "site")
         self.expect(ad("Buscamper", fuel="Elektro/Benzin"), dict(fuel="hybride"), "hybrid")
 
+    def test_van_from_model(self):
+        def van(title, text=""):
+            x = facts.enrich(make_listing("x", 1, "https://example.test/1", title, 60000, description=text))
+            return x["base"], x["base_maybe"]
+        self.assertEqual(van("Hymer Yellowstone 540"), ("", ["Fiat"]))
+        self.assertEqual(van("Hymer Yellowstone 540 Fiat Ducato"), ("Fiat", []))
+        self.assertEqual(set(van("Pössl Summit 600")[1]), {"Fiat", "Citroën"})
+
     def test_ordinary_vans_in_the_camper_section(self):
         def kind(title, description="", **kw):
             return facts.enrich(make_listing("autoscout24", 1, "https://example.test/1", title, 30000, description=description,

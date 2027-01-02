@@ -106,7 +106,7 @@ function planAlerts(state, config, previous) {
   const groups = new Map();
   for (const ad of ads) groups.set(groupOf(ad), [...(groups.get(groupOf(ad)) || []), ad]);
 
-  const filters = isRecord(config?.defaults) ? config.defaults : Filters.DEFAULTS;
+  const filters = isRecord(config?.defaults) ? Filters.upgrade(config.defaults) : Filters.DEFAULTS;
   const edits = isRecord(config?.edits) ? config.edits : {};
   const print = filterPrint(filters);
   const filtersChanged = typeof previous?.filters === "string" && previous.filters !== print;

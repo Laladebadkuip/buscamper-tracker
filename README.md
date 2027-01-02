@@ -63,9 +63,9 @@ De tracker verzamelt alle merken vanaf bouwjaar 2020 tot € 100.000. Deze begin
 | Lengte | 5,30 tot 5,50 m |
 | Kilometerstand | tot 75.000 km |
 | Prijs | tot € 100.000 |
-| Merk | Fiat en Hymer |
+| Merk | Fiat |
 
-Je kunt ook filteren op land, site, dak (zoals hefdak), versnellingsbak, slaapplaatsen, zitplaatsen, toilet, douche, verwarming en zonnepaneel. Een merk telt mee als basisbus en als ombouwer: een Hymer op een Fiat Ducato vind je onder allebei.
+Je kunt ook filteren op land, site, dak (zoals hefdak), versnellingsbak, slaapplaatsen, zitplaatsen, toilet, douche, verwarming en zonnepaneel. Merken zijn gegroepeerd per basisbus, de bus waarop de camper is gebouwd. Onder Fiat vallen dus ook Hymer, Malibu en Knaus op een Fiat. Klap een bus open om een campermerk te kiezen. Noemt een advertentie de bus niet, dan kijkt de tracker naar het model: bij de meeste modellen is er maar één mogelijkheid. Kan het er meer dan één zijn, zoals Fiat of Citroën bij veel Pössls, dan staat er ‘basisbus onbekend’.
 
 **Onbekend** betekent dat de advertentie iets niet vermeldt. Zo'n advertentie blijft zichtbaar, tenzij je onbekende gegevens verbergt. Het betekent dus niet dat iets ontbreekt: vraag het na bij de verkoper.
 
