@@ -197,6 +197,14 @@ class Scan(Case):
         self.run_at(0, site, force=True)
         self.assertEqual(site.calls, [])
 
+    def test_new_site_is_read_at_once(self):
+        old, new = Site(ads=[ad(1)]), Site("twee", ads=[ad(2, key="twee")])
+        self.run_at(0, old)
+        self.assertEqual(set(self.run_at(.01, old, new)), {"een:1", "twee:2"})
+        calls = len(new.calls)
+        self.run_at(.02, old, new)
+        self.assertEqual(len(new.calls), calls)
+
     def test_adverts_of_a_site_that_becomes_blocked_disappear(self):
         other = Site("twee", ads=[ad(2, key="twee")])
         self.assertEqual(len(self.run_at(0, Site(ads=[ad(1)]), other)), 2)

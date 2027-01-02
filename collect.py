@@ -513,7 +513,9 @@ def run(data_dir, *, now_please=False, force=False, limit_pages=None, details=Tr
     with Store(Path(data_dir) / "tracker.db") as store:
         now = max(now, (store.get("generated") or 0) + .001)        # also when this computer's clock is behind
         collector = Collector(store, cfg, sources, facts, now)
-        due = force or now_please or refresh_due(cfg, store, now)
+        known = store.sources()
+        new_site = any(key not in known for key, mod in sources.items() if not getattr(mod, "BLOCKED", None))
+        due = force or now_please or new_site or refresh_due(cfg, store, now)
         for key, mod in sources.items():
             if getattr(mod, "BLOCKED", None):
                 store.forget(key)
