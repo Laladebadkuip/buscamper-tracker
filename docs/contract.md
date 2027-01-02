@@ -50,7 +50,7 @@ roof, beds, seats, toilet, shower, heating, solar.
 "gear": [], "toilet": false, "shower": false, "heating": false, "solar": false, "beds_from": null, "seats_from": null,
 "hide_unknown": false}. An empty list, null or false means no restriction.
 `brands` is ordered by van: "Fiat" = everything built on a Fiat, "Fiat > Hymer" = only Hymer on Fiat, "Fiat > -" = no camper
-brand named, "Onbekend" = van not known. An advert whose van may be a Fiat counts as unknown, so it stays visible.
+brand named, "Onbekend" = van not known. An advert whose van is not certain belongs only to "Onbekend".
 
 `static/filters.js` (works in the browser as `window.Filters` and in Node through module.exports) holds
 `DEFAULTS`, `matches(listing, filters)` and `unknowns(listing, filters)` (names of active filters the advert says nothing

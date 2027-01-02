@@ -37,10 +37,10 @@ test("range limits are inclusive on both sides", () => {
 
 test("unknown values pass and are named, hide_unknown drops them", () => {
   const bare = van({ base: "", converter: "", length_cm: null, toilet: null, roof: "", beds: undefined, gear: "", brands: [], price: null });
-  const f = only({ length_from: 530, toilet: true, roof: ["hefdak"], beds_from: 2, gear: ["automaat"], brands: ["Fiat"],
+  const f = only({ length_from: 530, toilet: true, roof: ["hefdak"], beds_from: 2, gear: ["automaat"], brands: ["Onbekend"],
     price_to: 100000, year_from: 2022 });
   assert.equal(Filters.matches(bare, f), true);
-  assert.deepEqual(Filters.unknowns(bare, f).sort(), ["beds", "brands", "gear", "length", "price", "roof", "toilet"]);
+  assert.deepEqual(Filters.unknowns(bare, f).sort(), ["beds", "gear", "length", "price", "roof", "toilet"]);
   for (const name of Filters.unknowns(bare, f)) assert.ok(Filters.LABELS[name]);
   assert.equal(Filters.matches(bare, { ...f, hide_unknown: true }), false);
 });
@@ -76,7 +76,7 @@ test("brands are ordered by the van they are built on", () => {
   assert.deepEqual([fits(probably, "Fiat"), fits(probably, "Mercedes"), fits(probably, "Onbekend")], [true, false, false]);
   const either = van({ base: "", base_maybe: ["Citroën", "Fiat"], converter: "Pössl", brands: ["Pössl"] });
   assert.deepEqual([fits(either, "Fiat"), fits(either, "Fiat > Pössl"), fits(either, "Ford"), fits(either, "Onbekend"), fits(either, "Ford", "Fiat")],
-    ["unknown", "unknown", false, true, "unknown"]);
+    [false, false, false, true, false]);
   assert.deepEqual(Filters.vanChoices(probably), ["Fiat", "Fiat > Hymer"]);
   assert.deepEqual(Filters.vanChoices(either), ["Onbekend", "Onbekend > Pössl"]);
   assert.deepEqual(Filters.upgrade({ brands: ["Hymer", "Fiat"], km_to: 5 }), { brands: ["Fiat"], km_to: 5 });

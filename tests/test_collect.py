@@ -92,7 +92,7 @@ class Config(Case):
         either = dict(base="", base_maybe=["Citroën", "Fiat"], converter="Pössl", brands=["Pössl"])
         hymer = dict(base="Fiat", converter="Hymer", brands=["Fiat", "Hymer"])
         for item, choice, expected in ((hymer, "Fiat", True), (hymer, "Fiat > Hymer", True), (hymer, "Fiat > -", False), (hymer, "Ford", False),
-                                       (either, "Fiat", None), (either, "Ford", False), (either, "Onbekend > Pössl", True)):
+                                       (either, "Fiat", False), (either, "Ford", False), (either, "Onbekend > Pössl", True)):
             self.assertIs(collect.on_van(item, choice), expected, choice)
 
     def test_wrong_values_fall_back_or_raise(self):

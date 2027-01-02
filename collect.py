@@ -230,7 +230,7 @@ def within(item, limits):
 
 
 def on_van(item, choice):
-    """True, False or None (unknown) for one choice in the brand filter. Same rules as onVan() in static/filters.js."""
+    """Whether an advert belongs to one choice in the brand filter. Same rules as onVan() in static/filters.js."""
     base, _, converter = (x.strip().casefold() for x in choice.partition(">"))
     mine = (item.get("converter") or "").casefold()
     if converter and (mine if converter == "-" else mine != converter):
@@ -239,9 +239,7 @@ def on_van(item, choice):
     if base == "onbekend":
         return len(maybe) != 1
     brands = [b.casefold() for b in item.get("brands") or []]
-    if maybe == [base] or not converter and base in brands:
-        return True
-    return None if len(maybe) > 1 and base in maybe or not maybe and (mine or not brands) else False
+    return maybe == [base] or not converter and base in brands
 
 
 def fits(item, filters):
@@ -253,7 +251,7 @@ def fits(item, filters):
         v = item.get(field)
         if v is not None and (low and f[low] is not None and v < f[low] or high and f[high] is not None and v > f[high]):
             return False
-    if f["brands"] and all(on_van(item, choice) is False for choice in f["brands"]):
+    if f["brands"] and not any(on_van(item, choice) for choice in f["brands"]):
         return False
     if any(f[k] and item.get(field) and item[field] not in f[k]
            for k, field in (("countries", "country"), ("sources", "source"), ("roof", "roof"), ("gear", "gear"))):

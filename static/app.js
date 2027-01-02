@@ -313,7 +313,7 @@ const RANGES = [
   { label: "Kilometerstand", unit: "km", to: "km_to", parse: digits, show: (v) => nf.format(v), text: km },
 ];
 const CHOICES = [
-  { key: "brands", label: "Merk", hint: "Per bus waarop de camper is gebouwd. Klap een bus open voor de campermerken.", values: Filters.vanChoices, name: vanName, fold: 8 },
+  { key: "brands", label: "Merk", hint: "Per bus waarop de camper is gebouwd. Klap een bus open voor de campermerken. Is de bus niet zeker, dan staat de camper bij ‘Basisbus onbekend’.", values: Filters.vanChoices, name: vanName, fold: 8 },
   { key: "roof", label: "Dak", options: Object.keys(ROOF), values: (l) => [l.roof], name: (v) => ROOF[v] || v },
   { key: "gear", label: "Versnellingsbak", options: Object.keys(GEAR), values: (l) => [l.gear], name: (v) => GEAR[v] || v },
   { key: "countries", label: "Land", options: Object.keys(COUNTRY), values: (l) => [l.country], name: (v) => countryName(v) },

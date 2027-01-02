@@ -65,7 +65,7 @@ De tracker verzamelt alle merken vanaf bouwjaar 2020 tot € 100.000. Deze begin
 | Prijs | tot € 100.000 |
 | Merk | Fiat |
 
-Je kunt ook filteren op land, site, dak (zoals hefdak), versnellingsbak, slaapplaatsen, zitplaatsen, toilet, douche, verwarming en zonnepaneel. Merken zijn gegroepeerd per basisbus, de bus waarop de camper is gebouwd. Onder Fiat vallen dus ook Hymer, Malibu en Knaus op een Fiat. Klap een bus open om een campermerk te kiezen. Noemt een advertentie de bus niet, dan kijkt de tracker naar het model: bij de meeste modellen is er maar één mogelijkheid. Kan het er meer dan één zijn, zoals Fiat of Citroën bij veel Pössls, dan staat er ‘basisbus onbekend’.
+Je kunt ook filteren op land, site, dak (zoals hefdak), versnellingsbak, slaapplaatsen, zitplaatsen, toilet, douche, verwarming en zonnepaneel. Merken zijn gegroepeerd per basisbus, de bus waarop de camper is gebouwd. Onder Fiat vallen dus ook Hymer, Malibu en Knaus op een Fiat. Klap een bus open om een campermerk te kiezen. Noemt een advertentie de bus niet, dan kijkt de tracker naar het model: bij de meeste modellen is er maar één mogelijkheid. Kan het er meer dan één zijn, zoals Fiat of Citroën bij veel Pössls, dan staat de camper apart onder ‘Basisbus onbekend’ en dus niet bij Fiat.
 
 **Onbekend** betekent dat de advertentie iets niet vermeldt. Zo'n advertentie blijft zichtbaar, tenzij je onbekende gegevens verbergt. Het betekent dus niet dat iets ontbreekt: vraag het na bij de verkoper.
 

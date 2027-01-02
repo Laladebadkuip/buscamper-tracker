@@ -50,14 +50,13 @@
     return [base, vanChoice(base, l.converter || NO_CONVERTER)];
   }
 
-  /** True, false or null (unknown) for one choice. A loose converter such as "Hymer" still works. */
+  /** An advert whose van is not certain only belongs to "Onbekend". A loose converter such as "Hymer" still works. */
   function onVan(l, choice) {
     const { base, converter } = splitChoice(choice), want = fold(base), mine = fold(l.converter);
     if (converter && (converter === NO_CONVERTER ? mine : mine !== fold(converter))) return false;
     const on = vans(l).map(fold), brands = list(l.brands).map(fold).filter(Boolean);
     if (want === fold(UNKNOWN_VAN)) return on.length !== 1;
-    if ((on.length === 1 && on[0] === want) || (!converter && brands.includes(want))) return true;
-    return (on.length > 1 && on.includes(want)) || (!on.length && (mine || !brands.length)) ? null : false;
+    return (on.length === 1 && on[0] === want) || (!converter && brands.includes(want));
   }
 
   /** The first version started with Fiat and Hymer as two loose brands. */
@@ -74,8 +73,7 @@
       out.push([name, value == null ? null : (from == null || value >= from) && (to == null || value <= to)]);
     }
     if (list(f.brands).length) {
-      const answers = f.brands.map((choice) => onVan(l, choice));
-      out.push(["brands", answers.includes(true) ? true : answers.includes(null) ? null : false]);
+      out.push(["brands", f.brands.some((choice) => onVan(l, choice))]);
     }
     for (const [name, field] of CHOICES) {
       if (list(f[name]).length) out.push([name, l[field] ? f[name].includes(l[field]) : null]);
