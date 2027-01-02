@@ -41,9 +41,10 @@ class SearchResult:
     complete: bool = False
 
 
-def fetch(url, name, *, headers=None, timeout=25):
-    """One ordinary GET. Returns decoded text, or raises a FetchError with a Dutch message."""
-    req = urllib.request.Request(url, headers=dict(HEADERS, **(headers or {})))
+def fetch(url, name, *, headers=None, timeout=25, data=None):
+    """One ordinary GET, or a POST of the form fields in data. Returns decoded text, or raises a FetchError with a Dutch message."""
+    req = urllib.request.Request(url, data=urllib.parse.urlencode(data).encode() if data else None,
+                                 headers=dict(HEADERS, **(headers or {})))
     try:
         with urllib.request.urlopen(req, timeout=timeout) as r:
             raw = r.read(MAX_BYTES + 1)

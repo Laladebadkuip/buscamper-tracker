@@ -77,7 +77,7 @@ Je kunt ook filteren op land, site, dak (zoals hefdak), versnellingsbak, slaappl
 
 | Land | Sites |
 |---|---|
-| Nederland | Marktplaats, Gaspedaal, viaBOVAG.nl, Motorhome Depot, Campergallery, Poptop, De Jong |
+| Nederland | Marktplaats, Campers.nl, Gaspedaal, viaBOVAG.nl, Motorhome Depot, Campergallery, Poptop, De Jong |
 | België | 2dehands, Dicar Motorhomes, Hainaut Caravaning, The Van Company, M-Motorhomes, DD Mobilhomes, Rijmaran, CTM Motorhomes, Depolim |
 | Duitsland | Kleinanzeigen.de, Caravana.de, GAST Caravaning, Palmowski, Niese Caravan |
 | Meerdere landen | AutoScout24, TruckScout24 (vooral Duitsland) |
