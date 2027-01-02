@@ -2,7 +2,11 @@ name: Advertenties verzamelen        # notify.yml waits for this name
 
 on:
   schedule:
-    - cron: "17 * * * *"              # the top of the hour is busy and often starts late
+    # GitHub often starts late or skips a start. Four chances an hour help; a run that is not due reads no sites.
+    - cron: "3 * * * *"
+    - cron: "18 * * * *"
+    - cron: "33 * * * *"
+    - cron: "48 * * * *"
   push:
     branches: [main]
     paths: ["collect.py", "store.py", "grouping.py", "facts*.py", "docs/model-lengths.json", "docs/model-bases.json", "sources/**", "requirements.txt",
