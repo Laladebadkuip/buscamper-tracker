@@ -82,7 +82,7 @@ Je kunt ook filteren op land, site, dak (zoals hefdak), versnellingsbak, slaappl
 | Duitsland | Kleinanzeigen.de, Caravana.de, GAST Caravaning, Palmowski, Niese Caravan |
 | Meerdere landen | AutoScout24, TruckScout24 (vooral Duitsland) |
 
-De tracker leest alleen wat een site toelaat en omzeilt geen blokkades. Een site kan bezoeken weigeren of veranderen. De pagina toont per site of de laatste controle is gelukt.
+De tracker volgt de robots.txt van elke site, leest rustig en omzeilt geen blokkades. Een site kan bezoeken weigeren of veranderen. De pagina toont per site of de laatste controle is gelukt.
 
 **mobile.de** weigert automatische bezoeken en **caraworld.de** en **CampersCaravans.nl** staan dit alleen met toestemming toe. De tracker haalt daar niets op en geeft alleen een link naar de zoekpagina.
 
