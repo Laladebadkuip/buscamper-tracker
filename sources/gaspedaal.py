@@ -85,7 +85,8 @@ def parse_ad(ad, slugs):
     brand, models = slugs.get(make.lower(), ("", {}))
     # Same form as the address in the site's own structured data (page#ad), on a path that stays the same every run.
     path = _model_path(brand, models[model.lower()]) if model.lower() in models else f"/{brand}" if brand else "/camper"
-    return make_listing(
+    cc = digits(_dict(car.get("motor")).get("motorinhoud"))
+    listing = make_listing(
         KEY, ad_id, f"{BASE}{path}#{ad_id}", f"{make} {model}", digits(_dict(ad.get("prijs")).get("totaalInclusiefBtw")) or None,
         version=_text(general.get("uitvoering")), mileage=digits(history.get("kilometerstand")),
         year=year_of(history.get("bouwjaar")), fuel=_FUEL.get(fuel, fuel.capitalize()),
@@ -94,6 +95,9 @@ def parse_ad(ad, slugs):
         seller=_text(dealer.get("naamsvermelding")) if dealer_site else "",
         seller_type="dealer" if dealer_site else "", listed_at=parse_date(_text(ad.get("datumGeplaatst"))),
         make=make, model=model, body=_text(general.get("carrosserievorm")).capitalize())
+    if cc and 900 <= cc <= 7000:
+        listing["engine_cc"] = cc       # tells vans apart: 2287 is a Fiat engine, 2179 one of Citroën and Peugeot
+    return listing
 
 
 def parse_page(page, slugs=None):

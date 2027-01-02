@@ -4,6 +4,7 @@ import unicodedata
 
 KM_TOLERANCE = .01
 PRICE_TOLERANCE = .03
+TWIN_PRICE = .06
 LENGTH_TOLERANCE = 5        # cm: sites round 541 to 540
 NEARLY_NEW = 200            # km: dealers often have several identical vans with delivery mileage
 _LEGAL = re.compile(r"\b(?:b\s?v|n\s?v|bvba|srl|gmbh|co|kg|ohg|ug|ag|e\s?k|vof)\b")
@@ -74,6 +75,24 @@ def same_vehicle(a, b):
         if km_a % 1000 == 0 and not (same_known(a, b, "seller", seller_name) or same_known(a, b, "city")):
             return False
     return True
+
+
+def share_vans(listings):
+    """The same camper on another site may name the van: same year, exact mileage and converter, about the same price."""
+    known = {}
+    def key(x):
+        km = x.get("mileage")
+        return (x["year"], km, fold(x["converter"])) if km and km > 300 and km % 1000 and x.get("year") and x.get("converter") else None
+    for x in listings:
+        if x.get("base") and key(x):
+            known.setdefault(key(x), []).append(x)
+    for x in listings:
+        if x.get("base") or not key(x):
+            continue
+        vans = {y["base"] for y in known.get(key(x), ()) if y["source"] != x["source"]
+                and (not x.get("price") or not y.get("price") or near(x["price"], y["price"], TWIN_PRICE))}
+        if len(vans) == 1:
+            x["base_maybe"] = list(vans)
 
 
 def assign_groups(listings, shown=lambda item: True):

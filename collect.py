@@ -17,7 +17,7 @@ import time
 import traceback
 from pathlib import Path
 
-from grouping import assign_groups
+from grouping import assign_groups, share_vans
 from sources import base
 from store import Store, dump, mask, mask_fields, merge
 
@@ -398,7 +398,9 @@ class Collector:
                 continue
             item = json.loads(r["facts"])
             unclear = any(item.get(k) in (None, "") for k in ("year", "mileage", "length_cm", "country"))
-            fit = fits(item, self.cfg["defaults"])
+            unsure = not item.get("base") and len(item.get("base_maybe") or []) != 1     # the page often names the van
+            unclear |= unsure
+            fit = fits(item, {**self.cfg["defaults"], "brands": []} if unsure else self.cfg["defaults"])
             rank = 0 if fit and unclear else 1 if fit else 2 if item.get("length_cm") is None else 3
             todo.setdefault(r["source"], []).append((rank, r["details_tries"], -r["first_seen"], r["id"], r["raw"]))
         end = time.monotonic() + DETAILS_TIME
@@ -470,6 +472,7 @@ def export(data_dir, store, cfg, sources, now):
                     first_price=prices[0]["price"] if prices else None,
                     previous_price=prices[-2]["price"] if len(prices) > 1 else None, price_history=prices)
         listings.append(item)
+    share_vans(listings)
     listings = assign_groups(listings, lambda x: x["active"] or x["last_seen"] >= now - VISIBLE)
     states, described = store.sources(), []
     for key, mod in sources.items():
@@ -511,6 +514,9 @@ def run(data_dir, *, now_please=False, force=False, limit_pages=None, details=Tr
         now = max(now, (store.get("generated") or 0) + .001)        # also when this computer's clock is behind
         collector = Collector(store, cfg, sources, facts, now)
         due = force or now_please or refresh_due(cfg, store, now)
+        for key, mod in sources.items():
+            if getattr(mod, "BLOCKED", None):
+                store.forget(key)
         collector.recheck()
         if due:
             good = collector.scan(force, limit_pages)

@@ -25,6 +25,12 @@ class ListPage(unittest.TestCase):
         self.assertEqual(b["url"], "https://www.caravana.de/wohnmobil/vantourer/urban/vantourer-urban-prime-000002")   # built
         self.assertEqual((b["length_cm"], b["image"], b["body"]), (514, None, "Urban Camper"))
 
+    def test_chassis(self):
+        self.assertEqual([x["chassis"] for x in C.parse_page(LIST)[0]], ["", "Mercedes", ""])
+        v = {"engine": {"chassis": "", "details": "Citroën Jumper 2,2 Blue HDI - 120 PS"}}      # only on advert pages
+        found = C._common(v)
+        self.assertEqual((found["chassis"], found["description"]), ("Citroën", "Motor: Citroën Jumper 2,2 Blue HDI - 120 PS"))
+
     def test_open_fields_stay_unknown(self):
         c = C.parse_page(LIST)[0][2]
         for key in ("price", "year", "mileage", "length_cm", "beds", "seats"):
@@ -79,7 +85,7 @@ class Details(unittest.TestCase):
         d = C.parse_details(DETAIL, listing)
         text = d.pop("description")
         self.assertEqual(d.pop("listed_at"), base.parse_date("2026-12-15"))
-        self.assertEqual(d, {"version": "Solar+Navi", "fuel": "diesel", "toilet": 1, "solar": 1, "heating": 1, "roof": "hefdak"})
+        self.assertEqual(d, {"chassis": "Fiat", "version": "Solar+Navi", "fuel": "diesel", "toilet": 1, "solar": 1, "heating": 1, "roof": "hefdak"})
         for part in ("Basisfahrzeug: Fiat Ducato", "Ausstattung: ", "Schlafdach schwarz", "Länge 541 cm, 140 PS"):
             self.assertIn(part, text)
         for private in ("000000", "beispiel.example", "<"):

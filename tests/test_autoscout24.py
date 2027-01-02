@@ -55,6 +55,24 @@ class AutoScout24Test(unittest.TestCase):
         self.assertTrue(sunlight["url"].startswith("https://www.autoscout24.com/offers/"))
         self.assertTrue(sunlight["image"].endswith("/720x540.webp"))
 
+    def test_engine_size(self):
+        items = site.parse_page(page(load("autoscout24.json")))[0]
+        self.assertEqual(items[0]["engine_cc"], 1996)
+        self.assertEqual([site.engine_cc(x) for x in ("2,179 cc", 2287, "2.2", "0 cc", None)], [2179, 2287, None, None, None])
+
+    def test_van_make(self):
+        for text, make in (("VW Crafter", "Volkswagen"), ("FIAT", "Fiat"), ("Citroen Jumper", "Citroën"), ("Knaus", ""),
+                           ("Fiat Ducato / Citroën Jumper", ""), ("Karmann", ""), (None, "")):
+            self.assertEqual(site.van_make(text), make, text)
+
+    def test_details_name_the_van(self):
+        for fields, chassis in (({"hsnTsn": "3001/BAN", "rawDisplacementInCCM": 2179}, "Citroën"), ({"hsnTsn": "9999/000"}, ""),
+                                ({"hsnTsn": None, "chassisManufacturerName": ""}, ""), ({"chassisManufacturerName": "Ford"}, "Ford")):
+            advert = load("autoscout24_detail.json")
+            advert["listingDetails"]["vehicle"].update(fields)
+            new = site.parse_details(page(advert))
+            self.assertEqual((new["chassis"], new["engine_cc"]), (chassis, fields.get("rawDisplacementInCCM")))
+
     def test_private_seller_name_is_not_stored(self):
         raw = load("autoscout24.json")["listings"][0]
         raw["seller"] = {"type": "Private", "contactName": "Jan Voorbeeld"}

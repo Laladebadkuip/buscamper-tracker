@@ -125,6 +125,38 @@ class Paging(unittest.TestCase):
         self.assertEqual((result.listings, result.total, result.complete), ([], 0, True))
 
 
+class OtherEngines(unittest.TestCase):
+    def pages(self, **second):
+        ad = load("marktplaats")["listings"][0]
+        plain = [dict(ad, itemId=f"m{n}", attributes=[], extendedAttributes=[]) for n in (1, 2)]
+        first = dict(load("marktplaats"), totalResultCount=2, listings=plain)
+        request = {"attributesById": [_adevinta.BUS_ID, _adevinta.OTHER_ENGINE_ID]}
+        return [html(first), html(dict(first, **{"searchRequest": request, "totalResultCount": 1, "listings": plain[1:], **second}))]
+
+    def engines(self, pages, max_pages=100):
+        result, urls = run(marktplaats, pages, max_pages=max_pages)
+        self.assertTrue(result.complete)
+        return [x.get("engine_make") for x in result.listings], urls
+
+    def test_full_scan_asks_the_filter(self):
+        engines, urls = self.engines(self.pages())
+        self.assertEqual((engines, len(urls)), ([None, "other"], 2))
+        self.assertTrue(urls[1].startswith("https://www.marktplaats.nl/l/caravans-en-kamperen/campers/f/buscamper-of-camperbus+overige-merken+possl"))
+        self.assertIn("/11538+14138+11535+", urls[1])
+
+    def test_ignored_filter_or_error_changes_nothing(self):
+        self.assertEqual(self.engines(self.pages(searchRequest={"attributesById": [_adevinta.BUS_ID]}))[0], [None, None])
+        self.assertEqual(self.engines([self.pages()[0], "<html></html>"])[0], [None, None])
+
+    def test_ordinary_scan_skips_it(self):
+        self.assertEqual(len(self.engines(self.pages()[:1], max_pages=4)[1]), 1)
+
+    def test_shown_engine(self):
+        self.assertEqual(_adevinta.engine_make({"engineBrand": ["Overige merken"]}), "other")
+        self.assertEqual(_adevinta.engine_make({"engineBrand": ["Fiat"]}), "Fiat")
+        self.assertEqual(_adevinta.engine_make({}), "")
+
+
 class Problems(unittest.TestCase):
     def test_layout_changes(self):
         lost_filter = dict(load("marktplaats"), searchRequest={"attributesById": []})
@@ -174,7 +206,7 @@ class Details(unittest.TestCase):
             new = marktplaats.details(self.listing)
         text = new.pop("description")
         self.assertEqual(new, {"year": 2021, "mileage": 48500, "fuel": "Diesel", "gear": "Handgeschakeld", "beds": 2,
-                               "toilet": 1, "shower": 1, "roof": "hefdak"})
+                               "toilet": 1, "shower": 1, "roof": "hefdak", "engine_make": "Fiat"})
         self.assertIn("Totale lengte: 5.410mm.\nZonnepaneel 200 Wp", text)
         self.assertIn("Interieur: Boiler, Douche", text)
 

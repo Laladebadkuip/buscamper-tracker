@@ -2,12 +2,14 @@
 
 Filters and paging are path segments, which robots.txt allows. Sorting, postcode and keyword paths are disallowed
 and never used, so the site's own "best results" order applies. The ads travel as JSON in the Next.js flight data.
+The ads do not name the van a camper is built on, but the site has a filter for it ("Merk voertuig"). The daily full
+scan also reads the list per van and stores the answer as `chassis`.
 """
 import html
 import json
 import re
 
-from .base import LayoutError, SearchResult, digits, fetch, length_cm, make_listing, parse_date, pause, year_of
+from .base import BlockedError, FetchError, LayoutError, SearchResult, digits, fetch, length_cm, make_listing, parse_date, pause, year_of
 
 KEY = "viabovag"
 NAME = "viaBOVAG.nl"
@@ -15,6 +17,7 @@ BASE = "https://www.viabovag.nl"
 LINK = BASE + "/kamperen/busmodel/voertuigsoort-camper"
 COUNTRIES = ["NL"]
 QUICK_PAGES = 20  # no newest-first order is allowed, so every scan reads all (about 14) pages
+CHASSIS_PAGES = 25  # extra pages of the daily full scan (about 16 are needed)
 NOTES = "Campers van BOVAG-dealers, categorie busmodel. Sorteren op nieuwste mag niet van de site, dus de volgorde is die van viaBOVAG."
 PAGE_SIZE = 24
 # The only price steps the site knows; the exact limit is applied here afterwards.
@@ -23,6 +26,10 @@ PRICES = [1000, 2000, 3000, 4000, 5000, 6000, 7000, 8000, 9000, 10000, 12500, 15
 
 _PUSH = re.compile(r'self\.__next_f\.push\(\[1,("(?:[^"\\]|\\.)*")\]\)')
 _AD = re.compile(re.escape(BASE) + r"/camper/aanbod/[^/?#]*?([a-z0-9]{7})/?$")
+# The site's names for the van. Dealers can also type their own ("Fiat 2.2 m-jet"); those start with the make.
+_CHASSIS = {"fiat": "Fiat", "citroen": "Citroën", "citroën": "Citroën", "peugeot": "Peugeot", "ford": "Ford", "opel": "Opel",
+            "mercedes-benz": "Mercedes-Benz", "mercedes": "Mercedes-Benz", "volkswagen": "Volkswagen", "vw": "Volkswagen",
+            "renault": "Renault", "man": "MAN", "toyota": "Toyota", "nissan": "Nissan", "iveco": "Iveco"}
 _GEAR = {"automatisch": "Automaat", "automaat": "Automaat"}
 
 
@@ -75,14 +82,19 @@ def _plain(markup):
     return "\n".join(line for line in lines if line)
 
 
-def build_url(limits, page=1):
+def chassis_make(value):
+    """'Citroen' -> 'Citroën', 'Fiat 2.2 m-jet' -> 'Fiat', anything unknown -> ''."""
+    return _CHASSIS.get((_text(value).lower().split() or [""])[0], "")
+
+
+def build_url(limits, page=1, chassis=""):
     path = "/kamperen"
     if limits.get("price_to"):
         step = next((p for p in PRICES if p >= limits["price_to"]), None)
         path += f"/prijs-tot-en-met-{step}" if step else ""
     if limits.get("year_from"):
         path += f"/bouwjaar-vanaf-{int(limits['year_from'])}"
-    path += "/busmodel/voertuigsoort-camper"
+    path += "/busmodel/voertuigsoort-camper" + (f"/merk-voertuig-{chassis}" if chassis else "")
     return BASE + path + (f"/pagina-{page}" if page > 1 else "")
 
 
@@ -116,18 +128,54 @@ def parse_page(page):
     return listings, int(count[1])
 
 
+def chassis_options(page):
+    """The van makes in the site's filter as [(path name, make, number of ads)], smallest first."""
+    facets = json_after(flight(page), '"facets":', list) or []
+    facet = next((f for f in facets if _dict(f).get("name") == "CamperChassisBrand"), {})
+    options = [_dict(o) for o in facet.get("options") or []]
+    return sorted(((o["name"], _CHASSIS[o["name"]], o["count"]) for o in options
+                   if o.get("name") in _CHASSIS and isinstance(o.get("count"), int) and o["count"] > 0), key=lambda o: o[2])
+
+
+def read_chassis(limits, first_page, found):
+    """Sets `chassis` on the listings in found. Without it the listings are still complete, so an error only ends this step."""
+    left = CHASSIS_PAGES
+    try:
+        for name, make, count in chassis_options(first_page):
+            for page in range(1, -(-count // PAGE_SIZE) + 1):
+                if not left:
+                    return
+                left -= 1
+                pause()
+                answer = fetch(build_url(limits, page, name), NAME)
+                chosen = json_after(flight(answer), '"selectedFacets":', list) or []
+                if not any(_dict(f).get("id") == "CamperChassisBrand" and chassis_make(f.get("label")) == make for f in chosen):
+                    return      # the site ignored the filter: every ad would get this make
+                for item in parse_page(answer)[0]:
+                    if item["id"] in found:
+                        found[item["id"]]["chassis"] = make
+    except BlockedError:
+        raise
+    except FetchError:
+        return
+
+
 def search(limits, max_pages):
     if "NL" not in (limits.get("countries") or COUNTRIES):
         return SearchResult([], 0, True)
-    found, total = {}, None
+    found, total, first_page = {}, None, ""
     for page in range(1, max_pages + 1):
         if page > 1:
             pause()
-        listings, total = parse_page(fetch(build_url(limits, page), NAME))
+        answer = fetch(build_url(limits, page), NAME)
+        first_page = first_page or answer
+        listings, total = parse_page(answer)
         for item in listings:
             found.setdefault(item["id"], item)
         if not listings or page * PAGE_SIZE >= total:
             break
+    if max_pages > QUICK_PAGES:     # once a day; collect.py keeps the value in between
+        read_chassis(limits, first_page, found)
     top = limits.get("price_to")
     kept = [x for x in found.values() if not top or x["price"] is None or x["price"] <= top]
     return SearchResult(kept, total, total is not None and len(found) >= total)
@@ -171,6 +219,7 @@ def parse_details(page):
     started = re.search(r'"availabilityStarts":"([^"]+)"', text)
     return {
         "description": "\n".join([body] * bool(body) + extra),
+        "chassis": chassis_make(rows.get("Automerk camper")),
         "length_cm": length_cm(rows.get("Lengte")),
         "beds": digits(rows.get("Aantal slaapplaatsen")) or None,
         "seats": digits(rows.get("Aantal zitplaatsen")) or None,

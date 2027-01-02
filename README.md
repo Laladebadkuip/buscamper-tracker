@@ -65,7 +65,7 @@ De tracker verzamelt alle merken vanaf bouwjaar 2020 tot € 100.000. Deze begin
 | Prijs | tot € 100.000 |
 | Merk | Fiat |
 
-Je kunt ook filteren op land, site, dak (zoals hefdak), versnellingsbak, slaapplaatsen, zitplaatsen, toilet, douche, verwarming en zonnepaneel. Merken zijn gegroepeerd per basisbus, de bus waarop de camper is gebouwd. Onder Fiat vallen dus ook Hymer, Malibu en Knaus op een Fiat. Klap een bus open om een campermerk te kiezen. Noemt een advertentie de bus niet, dan kijkt de tracker naar het model: bij de meeste modellen is er maar één mogelijkheid. Kan het er meer dan één zijn, zoals Fiat of Citroën bij veel Pössls, dan staat de camper apart onder ‘Basisbus onbekend’ en dus niet bij Fiat.
+Je kunt ook filteren op land, site, dak (zoals hefdak), versnellingsbak, slaapplaatsen, zitplaatsen, toilet, douche, verwarming en zonnepaneel. Merken zijn gegroepeerd per basisbus, de bus waarop de camper is gebouwd. Onder Fiat vallen dus ook Hymer, Malibu en Knaus op een Fiat. Klap een bus open om een campermerk te kiezen. Noemt een advertentie de bus niet, dan kijkt de tracker naar model, bouwjaar, motor en versnellingsbak. Past er maar één bus, dan staat er ‘waarschijnlijk’ bij. Passen er meer, zoals bij veel Pössls vanaf 2024, dan staat de camper apart onder ‘Basisbus onbekend’ en dus niet bij Fiat.
 
 **Onbekend** betekent dat de advertentie iets niet vermeldt. Zo'n advertentie blijft zichtbaar, tenzij je onbekende gegevens verbergt. Het betekent dus niet dat iets ontbreekt: vraag het na bij de verkoper.
 
@@ -77,14 +77,14 @@ Je kunt ook filteren op land, site, dak (zoals hefdak), versnellingsbak, slaappl
 
 | Land | Sites |
 |---|---|
-| Nederland | Marktplaats, Gaspedaal, viaBOVAG.nl, CampersCaravans.nl |
-| België | 2dehands, Dicar Motorhomes, Hainaut Caravaning, The Van Company |
-| Duitsland | Kleinanzeigen.de, Caravana.de |
+| Nederland | Marktplaats, Gaspedaal, viaBOVAG.nl, Motorhome Depot, Campergallery, Poptop, De Jong |
+| België | 2dehands, Dicar Motorhomes, Hainaut Caravaning, The Van Company, M-Motorhomes, DD Mobilhomes, Rijmaran, CTM Motorhomes, Depolim |
+| Duitsland | Kleinanzeigen.de, Caravana.de, GAST Caravaning, Palmowski, Niese Caravan |
 | Meerdere landen | AutoScout24, TruckScout24 (vooral Duitsland) |
 
 De tracker leest alleen wat een site toelaat en omzeilt geen blokkades. Een site kan bezoeken weigeren of veranderen. De pagina toont per site of de laatste controle is gelukt.
 
-**mobile.de** weigert automatische bezoeken en **caraworld.de** staat hergebruik van advertenties alleen met toestemming toe. De tracker haalt daar niets op en geeft alleen een link naar de zoekpagina.
+**mobile.de** weigert automatische bezoeken en **caraworld.de** en **CampersCaravans.nl** staan dit alleen met toestemming toe. De tracker haalt daar niets op en geeft alleen een link naar de zoekpagina.
 
 ## Privacy
 

@@ -749,7 +749,7 @@ function lineChart(box, points, { label, step = false, until = 0, tip = () => ""
 /* ------------------------------------------------------------------ detail */
 function vanFact(l) {
   const on = Filters.vans(l);
-  return l.base || (on.length === 1 ? `waarschijnlijk ${on[0]} (op basis van het model)` : on.length ? `onbekend, kan zijn: ${on.join(", ")}` : null);
+  return l.base || (on.length === 1 ? `waarschijnlijk ${on[0]} (afgeleid uit model, motor of een andere site)` : on.length ? `onbekend, kan zijn: ${on.join(", ")}` : null);
 }
 function openDetail(groupId, adId) {
   const group = S.groups.find((g) => g.id === groupId);

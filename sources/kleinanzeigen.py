@@ -5,6 +5,7 @@ open, but disallows the price filter, the registration year filter, every sort o
 So year and price are checked here, and one query never goes past page 5. The site's default order is newest first
 (a few paid top adverts come before that). With more pages to spend, the same list is read per brand.
 """
+import json
 import re
 import urllib.parse
 
@@ -47,6 +48,16 @@ def _url(page=1, brand=""):
 
 def _text(node):
     return " ".join(node.get_text(" ", strip=True).split()) if node else ""
+
+
+def _longer_text(node, snippet):
+    """The picture data of a card holds the first 250 characters of the advert, the card itself shows about 100."""
+    script = node.find("script", type="application/ld+json")
+    try:
+        text = json.loads(script.string)["description"] if script else ""
+    except (ValueError, TypeError, KeyError):
+        text = ""
+    return text if isinstance(text, str) and len(text) > len(snippet) else snippet
 
 
 def _card(node):
@@ -92,7 +103,7 @@ def _card(node):
     src = (img.get("src") or "") if img else ""
     return base.make_listing(
         # no year or mileage from the text: "Motor neu 12.000 km" would win from the advert's own field
-        KEY, ad_id, urllib.parse.urljoin(BASE, link), title, price, description=snippet,
+        KEY, ad_id, urllib.parse.urljoin(BASE, link), title, price, description=_longer_text(node, snippet),
         year=year, city=city, country="DE", seller=seller,
         seller_type="dealer" if pro else "", listed_at=base.parse_date(when), body="Kastenwagen",
         image=re.sub(r"\?rule=\$_\d+\.\w+", "?rule=$_59.AUTO", src) if src.startswith("https://") else None)

@@ -45,6 +45,14 @@ class ListPage(unittest.TestCase):
         return K.parse_page(f'''<article data-adid="1" data-href="/s-anzeige/x/1-220-1"><h3>{title}</h3><p>{snippet}</p>
             <p>{price}</p></article>''')[0]
 
+    def test_longer_text_from_the_picture_data(self):
+        def text(data):
+            return self.card("Camper", f'Kurz</p><script type="application/ld+json">{data}</script><p>')[0]["description"]
+
+        self.assertEqual(text('{"description": "Kurz und lang, Basis Citroën Jumper"}'), "Kurz und lang, Basis Citroën Jumper")
+        for broken in ("{", "[]", '{"description": null}', '{"description": "K"}'):
+            self.assertEqual(text(broken), "Kurz")
+
     def test_sale_adverts_are_kept(self):
         for title in ("Fiat Ducato, nie vermietet", "Pössl, nicht vermietet", "Ehemaliger Mietwagen Hymer", "Neuer Besitzer gesucht",
                       "Camper: Liebhaber gesucht", "Suche neuen Besitzer für Camper", "Camper aus Vermietung"):

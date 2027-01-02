@@ -197,6 +197,11 @@ class Scan(Case):
         self.run_at(0, site, force=True)
         self.assertEqual(site.calls, [])
 
+    def test_adverts_of_a_site_that_becomes_blocked_disappear(self):
+        other = Site("twee", ads=[ad(2, key="twee")])
+        self.assertEqual(len(self.run_at(0, Site(ads=[ad(1)]), other)), 2)
+        self.assertEqual(set(self.run_at(.1, Site(BLOCKED="Nee"), other)), {"twee:2"})
+
     def test_price_history(self):
         site = Site(ads=[ad(1, price=60000)])
         self.run_at(0, site)

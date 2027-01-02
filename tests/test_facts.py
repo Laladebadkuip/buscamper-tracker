@@ -272,7 +272,20 @@ class Facts(unittest.TestCase):
             return x["base"], x["base_maybe"]
         self.assertEqual(van("Hymer Yellowstone 540"), ("", ["Fiat"]))
         self.assertEqual(van("Hymer Yellowstone 540 Fiat Ducato"), ("Fiat", []))
-        self.assertEqual(set(van("Pössl Summit 600")[1]), {"Fiat", "Citroën"})
+        self.assertEqual(van("Pössl Summit 600", "Fahrwerk: Fiat")[0], "Fiat")
+        self.assertEqual(van("Pössl Summit 600", "Aufbau auf MAN Basis")[0], "MAN")
+
+        def likely(title, **kw):
+            return facts.enrich(dict(make_listing("x", 1, "https://example.test/1", title, 60000, **kw)))["base_maybe"]
+        self.assertGreater(len(likely("Pössl Summit 600", year=2025, power_hp=140)), 1)     # sold on several vans with this engine
+        self.assertEqual(likely("Pössl Summit 600", year=2022, power_hp=160), ["Fiat"])
+        self.assertEqual(likely("Pössl Summit 600", year=2022, power_hp=165, gear="manual"), ["Citroën"])
+        self.assertEqual(likely("Hymer Grand Canyon S 600"), ["Mercedes"])
+        self.assertEqual(van("Pössl Summit 600", "Het onderstel is van het merk Peugeot.")[0], "Peugeot")
+        raw = dict(make_listing("x", 1, "https://example.test/1", "Pössl Summit 600", 60000), engine_make="other")
+        self.assertNotIn("Fiat", facts.enrich(raw)["base_maybe"])
+        raw = dict(make_listing("x", 1, "https://example.test/1", "Pössl Summit 600", 60000), chassis="Citroën")
+        self.assertEqual(facts.enrich(raw)["base"], "Citroën")
 
     def test_ordinary_vans_in_the_camper_section(self):
         def kind(title, description="", **kw):

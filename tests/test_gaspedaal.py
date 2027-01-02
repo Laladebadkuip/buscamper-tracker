@@ -34,6 +34,12 @@ class Gaspedaal(unittest.TestCase):
             self.assertEqual((x["body"], x["seller_type"], x["city"]), ("Camper", "dealer", "Voorbeeldstad"))
             self.assertIn(x["gear"], ("Automaat", "Handgeschakeld", ""))
 
+    def test_engine_size(self):
+        self.assertIn(2287, [x.get("engine_cc") for x in gaspedaal.parse_page(CAMPER)[0]])
+        for stated in ("$undefined", None, 2, 99999):
+            ad = {"advertentieId": 1, "autogegevens": {"algemeen": {"merknaam": "Hymer"}, "motor": {"motorinhoud": stated}}}
+            self.assertNotIn("engine_cc", gaspedaal.parse_ad(ad, {}))
+
     def test_undefined_values_stay_empty(self):
         ad = {"advertentieId": 1, "autogegevens": {"algemeen": {"merknaam": "Hymer", "modelnaam": "$undefined"}}}
         x = gaspedaal.parse_ad(ad, {})

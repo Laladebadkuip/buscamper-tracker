@@ -3,15 +3,13 @@
 Order of trust: fields stated by the site, then the advert text (title before description), then known model lengths.
 Whatever the advert does not say stays None or "". All patterns run on folded text: lower case, no accents.
 """
-import json
 import re
 import unicodedata
-from pathlib import Path
 
 import facts_lengths
+import facts_models
 
-BASES_FILE = Path(__file__).parent / "docs" / "model-bases.json"
-DATA_FILES = (facts_lengths.FILE, BASES_FILE)     # a change here changes the facts too
+DATA_FILES = (facts_lengths.FILE, *facts_models.FILES)     # a change here changes the facts too
 
 
 def _fold(text):
@@ -135,7 +133,7 @@ _CONVERTERS = [
     _Converter("Hobby", r"hobby(?= (?:nero|on ?tour|vantana|beachy|maxia|optima|siesta|toskana|van|de ?luxe|excellent|prestige|ontour|k ?[56]\d))", strict=True,
                bus=r"*Vantana=vantana(?: (?:de ?luxe|ontour|premium))?;Nero;Ontour Van=on ?tour van;Beachy Van=beachy van;Maxia Van=maxia van;K=k ?(?:55|60|65)",
                other=r"Beachy;Maxia;Optima;Siesta;Toskana;De Luxe;Excellent;Prestige;Ontour=on ?tour"),
-    _Converter("Crosscamp", r"cross ?camp", "bus", bus="Flex;Lite;Full"),
+    _Converter("Crosscamp", r"cross ?camp", "both", bus="Flex;Lite;Full;Elmnt;Explr;Advtr", other="Expdn"),
     _Converter("Tourne", r"tourne(?= (?:mobil|campers?|van))|tourne ?-?mobil", "bus", strict=True),
     _Converter("McLouis", r"mc ?louis", bus="Menfys", other=r"MC4=mc ?4?;Nevis;Carat;Sovereign"),
     _Converter("Mobilvetta", r"mobilvetta", bus="Admiral", other="K-Yacht;K-Silver;Krosser;Kea"),
@@ -532,12 +530,31 @@ _BASE_LABEL = _rx(rf"\b(?:merk motor|automerk(?: camper)?|onderstel|chassis|basi
 _BASE_ENGINE = _rx(rf"\b{_MAKE_WORD}(?: \d[.,]\d{{1,3}}(?: ?(?:l|cc))?)? (?:multijet|mjet|mtj|blue ?hdi|hdi|tdci|ecoblue|tdi|cdi|dci)\b")
 
 
+_MAKE_ANY = _MAKE_WORD[:-1] + "|man)"
+_BASE_TEXT = [_rx(p) for p in (
+    rf"\b(?:fahrgestellhersteller|fahrwerk|antrieb|motor ?/ ?chassis|chassis ?[/-] ?motor)[ *]*: ?{_MAKE_ANY}\b",
+    rf"\bchassis\W{{0,8}}marke: ?\w+(?:[ -]\w+)?\W{{1,8}}modell: ?{_MAKE_ANY}\b",
+    rf"\bauf(?: \w+){{0,2}} {_MAKE_ANY}[ -]basis\b", rf"\bauf {_MAKE_ANY} fahrwerk\b", rf"\b{_MAKE_ANY} basis-?fahrzeug\b",
+    rf"\b(?:onderstel|chassis|basis) (?:is |komt )?van (?:het |de )?(?:merk )?{_MAKE_ANY}\b",
+    rf"\b{_MAKE_ANY}(?:[ -](?:ducato|jumper|boxer|transit|sprinter|master|crafter))? ?-?(?:chassis|onderstel|cabine|garantie|infotainment|captain|fahrgestell|basis(?:fahrzeug)?)",
+    rf"\b(?:op basis van|auf basis|gebaseerd op|opgebouwd op|aufgebaut auf|based on)(?: des| der| eines| een| de| a| the| het)?(?: nieuwe| neuen)? {_MAKE_ANY}\b",
+    rf"\b(?:pakket|paket|airco(?:nditioning)?|cabine ?airco\w*) {_MAKE_ANY}\b",
+    rf"\b{_MAKE_ANY} (?:ducato |jumper |boxer |transit |sprinter |master )?[123][.,]\d ?(?:l |liter |m-?jet|multijet|bluehdi|hdi|jtd|tdci|ecoblue|\d{{3}} ?pk)",
+    rf"\b{_MAKE_ANY} \d{{2,3}} ?(?:pk|ps|hp)\b",
+    # 'Citroen Light 3,5t 2,2l 140PS'
+    rf"\b{_MAKE_ANY}(?: (?:light|heavy|maxi|l))?(?: 35)?(?: 3[.,]5 ?t)?(?: (?:light|heavy|maxi))?(?: \d[.,]\d ?l?)?(?: (?:light|heavy|maxi))?"
+    r"(?: automat(?:ik)?)?(?: \d{2,3} ?kw ?/)? ?1[1-9]\d ?(?:ps|cv|pk)\b")]
+
+
 def _named_base(own):
     """The van make the text states for this vehicle: 'Merk motor: Fiat', 'Citroen 2.2 BlueHDi'; and whether it was labelled."""
     for rx in (_BASE_LABEL, _BASE_ENGINE):
         found = {next(k for k, make in _MAKE_RX if make.match(m[1])) for m in rx.finditer(own)}
         if len(found) == 1:
             return found.pop(), rx is _BASE_LABEL
+    found = {next((k for k, make in _MAKE_RX if make.match(m[1])), "MAN") for rx in _BASE_TEXT for m in rx.finditer(own)}
+    if len(found) == 1:
+        return found.pop(), False
     return "", False
 
 
@@ -938,16 +955,6 @@ def _model(raw, head, conv, line, make, label):
     return ""
 
 
-# "Hymer|Yellowstone" -> ["Fiat"]: the vans a model is built on, counted from adverts that state it.
-_BASES = json.loads(BASES_FILE.read_text("utf-8"))
-
-
-def _possible_bases(converter, model):
-    """One van: almost certainly that one. Several: it can be any of them. Empty: no idea."""
-    line = " ".join(re.sub(r"\b[A-Za-z]{0,2}\d{3}\w*\b", "", model).split())
-    return next((list(_BASES[k]) for k in (f"{converter}|{model}", f"{converter}|{line}", converter) if k in _BASES), [])
-
-
 _GENERIC_MAKE = _rx(r"^(?:overige?\w*|andere\w*|sonstige\w*|other\w*|onbekend|unknown|divers\w*|eigenbau|zelfbouw|-)\b|^$")
 
 
@@ -958,6 +965,7 @@ def enrich(raw):
     text, own = _clean(_fold(_unglue(raw.get("description")))[:20000])
 
     raw_base, raw_conv = _raw_make(raw)
+    raw_base = raw_base or raw.get("chassis") or ""
     conv = _converter(raw_conv, title, _fold(raw.get("model")).strip(), head, own)
     make, label, in_head = _van(raw_base, head, own)
     kind = _camper_type(raw, title, head, own, conv, make, label, in_head)
@@ -998,11 +1006,13 @@ def enrich(raw):
         plain = " ".join(str(raw.get("title") or "").split())
         name = plain if len(plain) <= 48 else plain[:48].rsplit(" ", 1)[0]
 
-    return dict(raw, camper_type=kind, base=make, base_maybe=[] if make else _possible_bases(converter, model),
+    gear, fuel = _gear(raw, head, text), _fuel(raw, head, text)
+    maybe = [] if make else facts_models.possible(raw, converter, model, gear, fuel, length)
+    return dict(raw, camper_type=kind, base=make, base_maybe=maybe,
                 converter=converter, brands=brands, model=model, length_cm=length, length_est=estimated,
                 roof=_roof(raw, head, text, label), toilet=toilet, shower=shower, heating=heating, solar=solar,
                 beds=_number(raw.get("beds"), _BEDS, head, text), seats=_number(raw.get("seats"), _SEATS, head, text),
-                gear=_gear(raw, head, text), fuel=_fuel(raw, head, text), name=name)
+                gear=gear, fuel=fuel, name=name)
 
 
 def is_buscamper(facts):

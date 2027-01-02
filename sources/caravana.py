@@ -7,6 +7,7 @@ import re
 import urllib.parse
 
 from . import base
+from .autoscout24 import van_make
 from .base import LayoutError, SearchResult
 
 KEY = "caravana"
@@ -51,12 +52,15 @@ def _common(v):
     """The fields that the result list and the advert page write the same way."""
     engine, model, sizes = v.get("engine") or {}, v.get("model") or {}, v.get("dimensions") or {}
     chassis = " ".join((engine.get("chassis") or "").split())
+    motor = " ".join((engine.get("details") or "").split())     # advert page only: 'Citroën Jumper 2,2 Blue HDI - 120 PS'
     short = " ".join(re.sub(r"<[^>]+>", " ", (v.get("texts") or {}).get("shortDescription") or "").split())
     return {
         "make": (model.get("manufacturer") or {}).get("name") or "",
         "model": " ".join(filter(None, (model.get("series"), model.get("model")))),
         "version": _without_contact(short),
-        "description": f"Basisfahrzeug: {chassis}" if chassis else "",
+        "description": "\n".join(filter(None, (f"Basisfahrzeug: {chassis}" if chassis else "",
+                                               f"Motor: {_without_contact(motor)}" if motor else ""))),
+        "chassis": van_make(chassis) or van_make(motor),
         "body": v.get("typeof") or "", "length_cm": base.length_cm(sizes.get("length") or None),
         "mileage": base.digits(v.get("mileage")), "year": base.year_of((v.get("date") or {}).get("registration")),
         "gear": GEAR.get(engine.get("gear"), ""), "power_hp": _count(engine.get("ps")), "fuel": engine.get("fuel") or "",
@@ -71,12 +75,13 @@ def _item(v, links):
     image = next(iter(v.get("images") or []), None)
     place = v.get("location") or {}
     fields = _common(v)
+    extra = {"chassis": fields.pop("chassis")}      # not known to make_listing
     return base.make_listing(
         KEY, v["id"], links.get(v["slug"]) or BASE + path, f"{fields['make']} {fields['model']}", _count(price),
         image=IMAGES + urllib.parse.quote(image) if image else None, city=(place.get("city") or "").strip(),
         # Only German dealers advertise here. The list has no country field, but it does have a German postcode.
         country="DE" if re.fullmatch(r"\d{5}", str(place.get("zipcode") or "").strip()) else "",
-        seller=(v.get("client") or {}).get("name"), seller_type="dealer", **fields)
+        seller=(v.get("client") or {}).get("name"), seller_type="dealer", **fields) | extra
 
 
 def parse_page(page):

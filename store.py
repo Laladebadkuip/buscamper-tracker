@@ -190,6 +190,11 @@ class Store:
             out.setdefault(r["id"], []).append({"ts": r["ts"], "price": r["price"]})
         return out
 
+    def forget(self, source):
+        """Removes every advert of a site that may no longer be read."""
+        self.con.execute("DELETE FROM prices WHERE id IN (SELECT id FROM listings WHERE source=?)", (source,))
+        self.con.execute("DELETE FROM listings WHERE source=?", (source,))
+
     def clean_up(self, now):
         self.con.execute("DELETE FROM listings WHERE last_seen<? AND (active=0 OR kept=0)", (now - KEEP_DAYS * DAY,))
         self.con.execute("DELETE FROM prices WHERE id NOT IN (SELECT id FROM listings)")

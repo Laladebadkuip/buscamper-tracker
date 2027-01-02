@@ -11,6 +11,10 @@ pages are allowed and hold the same data in their __NEXT_DATA__ block:
 
 These pages ignore every query parameter (checked live: sort, limit, year and price), so the year, price and country
 limits are applied here. Adverts that leave a value out are kept.
+
+The result pages show the engine brand of an advert when it is Fiat, Ford or Mercedes, but mostly leave it out when the
+seller chose "Overige merken". The daily full scan asks the site's own filter for those adverts (camper brands only, a few
+pages) and stores engine_make "other": such a camper is very likely not built on a Fiat, Ford or Mercedes.
 """
 import re
 import unicodedata
@@ -22,6 +26,14 @@ BUS_ID = 11538
 BUS_LABEL = "Buscamper of Camperbus"
 BUS_PATH = f"f/buscamper-of-camperbus/{BUS_ID}/"
 PAGE_SIZE = 30
+OTHER_ENGINE_ID = 14138
+# Camper brands that build on several vans: path name -> id in the site's brand filter.
+CONVERTERS = {
+    "possl": 11535, "adria": 11496, "burstner": 11500, "dethleffs": 11503, "hobby": 11492, "knaus": 11493,
+    "weinsberg": 14298, "sunlight": 12212, "capron": 11529, "karmann": 11533, "vantourer": 443391, "etrusco": 14282,
+    "lmc": 11534, "malibu": 14285, "chausson": 11531, "challenger": 14280, "hymer": 11506, "pilote": 14064, "rapido": 2050}
+ENGINE_PAGES = 8        # at most; about 5 are needed on Marktplaats and 2 on 2dehands
+FULL_SCAN = 20          # with fewer pages to spend only the newest adverts are read, and not this filter
 
 # European country names in Dutch and French, without accents.
 COUNTRY_CODES = {name: code for code, names in {
@@ -57,6 +69,18 @@ DETAIL_LABELS = {
 
 def page_url(base_url, category, page=1):
     return f"{base_url}/l/caravans-en-kamperen/{category}/{BUS_PATH}" + (f"p/{page}/" if page > 1 else "")
+
+
+def engine_url(base_url, category, page=1):
+    """Buscampers of the camper brands above whose seller chose "Overige merken" as engine brand."""
+    names = "+".join(["buscamper-of-camperbus", "overige-merken", *CONVERTERS])
+    ids = "+".join(map(str, [BUS_ID, OTHER_ENGINE_ID, *CONVERTERS.values()]))
+    return f"{base_url}/l/caravans-en-kamperen/{category}/f/{names}/{ids}/" + (f"p/{page}/" if page > 1 else "")
+
+
+def engine_make(attrs):
+    brand = (attrs.get("engineBrand") or [""])[0]
+    return "other" if brand.lower() in NO_BRAND else brand
 
 
 def results(page, name):
@@ -162,7 +186,7 @@ def parse_listing(raw, *, key, base_url, country):
     location = raw.get("location") or {}
     # Promoted adverts always show today's date, which says nothing about when they were placed.
     promoted = (raw.get("priorityProduct") or "NONE") != "NONE"
-    return make_listing(
+    listing = make_listing(
         key, raw["itemId"], base_url + raw["vipUrl"], raw.get("title"), price_of(raw.get("priceInfo")),
         description="\n".join(t for t in (_snippet(raw), equipment_text(attrs)) if t),
         image=_image(raw), country=_country(location, country), city=location.get("cityName"),
@@ -171,6 +195,9 @@ def parse_listing(raw, *, key, base_url, country):
         listed_at=None if promoted else base.parse_date(raw.get("date")),
         body=(attrs.get("type") or [BUS_LABEL])[0],                 # the search itself is filtered on this type
         **f)
+    if engine_make(attrs):
+        listing["engine_make"] = engine_make(attrs)
+    return listing
 
 
 def within(listing, limits):
@@ -180,6 +207,28 @@ def within(listing, limits):
         (limits.get("year_from") and year is not None and year < limits["year_from"])
         or (limits.get("price_to") and price is not None and price > limits["price_to"])
         or (limits.get("countries") and country and country not in limits["countries"]))
+
+
+def read_engines(out, *, key, name, base_url, category):
+    """Sets engine_make "other" on the listings in out. They are complete without it, so an error only ends this step."""
+    by_id = {x["id"]: x for x in out}
+    try:
+        for page in range(1, ENGINE_PAGES + 1):
+            base.pause(3)
+            found = results(base.fetch(engine_url(base_url, category, page), name), name)
+            ids = found["searchRequest"]["attributesById"]
+            if OTHER_ENGINE_ID not in ids:
+                return                      # the site ignored the filter
+            for r in found["listings"]:
+                listing = by_id.get(f"{key}:{r.get('itemId')}") if isinstance(r, dict) else None
+                if listing and not listing.get("engine_make"):
+                    listing["engine_make"] = "other"
+            if not found["listings"] or page * PAGE_SIZE >= (digits(found.get("totalResultCount")) or 0):
+                return
+    except base.BlockedError:
+        raise
+    except base.FetchError:
+        return
 
 
 def search(limits, max_pages, *, key, name, base_url, category, country):
@@ -210,6 +259,8 @@ def search(limits, max_pages, *, key, name, base_url, category, country):
             # Short pages and adverts shifting between pages leave gaps, so count what was really read.
             complete = total is not None and len(seen) >= total
             break
+    if max_pages > FULL_SCAN:
+        read_engines(out, key=key, name=name, base_url=base_url, category=category)
     return SearchResult(out, total, complete)
 
 
@@ -231,6 +282,7 @@ def parse_details(page, listing, name):
         for br in text.find_all("br"):
             br.replace_with("\n")
     lines = [" ".join(line.split()) for line in text.get_text().splitlines()] if text is not None else []
+    new_engine = engine_make(attrs)
     full = re.sub(r"\n{3,}", "\n\n", "\n".join(lines)).strip() or listing.get("description", "")
     extra = equipment_text(attrs)
     if extra and extra not in full:
@@ -238,6 +290,8 @@ def parse_details(page, listing, name):
     new = {k: v for k, v in attribute_fields(attrs).items() if v not in (None, "") and listing.get(k) in (None, "")}
     if full and full != listing.get("description"):
         new["description"] = full
+    if new_engine and not listing.get("engine_make"):
+        new["engine_make"] = new_engine
     return new
 
 

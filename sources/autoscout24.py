@@ -32,6 +32,26 @@ SECTIONS = (
 # Equipment labels the site itself uses. "Bath" can be any kind of wet room, so it is only kept as text.
 _EQUIPMENT = {"WC": "toilet", "Separate shower": "shower", "Auxiliary heating": "heating", "Solar array": "solar"}
 
+# Manufacturer code (HSN) on the German registration document. It names who built the van, not who built the camper.
+_HSN = {"0603": "Volkswagen", "1313": "Mercedes", "3001": "Citroën", "3003": "Peugeot", "3004": "Renault", "3333": "Renault",
+        "4001": "Fiat", "4136": "Fiat", "0928": "Ford", "7528": "Ford", "8566": "Ford", "0035": "Opel", "0039": "Opel",
+        "1844": "Opel", "5013": "Toyota"}
+_VAN_MAKES = {"Fiat": "fiat", "Citroën": "citro[eë]n", "Peugeot": "peugeot", "Ford": "ford", "Mercedes": "mercedes",
+              "Volkswagen": "volkswagen|vw", "Renault": "renault", "Opel": "opel", "Toyota": "toyota", "MAN": "man",
+              "Nissan": "nissan", "Iveco": "iveco"}
+
+
+def van_make(text):
+    """'VW Crafter' -> 'Volkswagen'. Empty when no van maker or more than one is named. Other sources use this too."""
+    found = [make for make, words in _VAN_MAKES.items() if re.search(rf"\b(?:{words})\b", str(text or ""), re.I)]
+    return found[0] if len(found) == 1 else ""
+
+
+def engine_cc(value):
+    """'2,179 cc' -> 2179. Sellers also type liters or nonsense; those give None."""
+    cc = base.digits(value)
+    return cc if cc and 900 <= cc <= 7000 else None
+
 
 def build_url(section, limits, page=1):
     path, atype, extra = section
@@ -74,7 +94,7 @@ def parse_listing(raw):
     amount = price.get("priceRaw")
     kind = _seller_type(seller.get("type"))
     mileage = base.digits(tracking.get("mileage"))
-    return make_listing(
+    item = make_listing(
         KEY, raw["id"], urllib.parse.urljoin(BASE, raw.get("url") or ""), title,
         (base.digits(amount) if amount is not None else base.digits(price.get("priceFormatted"))) or None,
         version=version, mileage=base.digits(vehicle.get("mileageInKm")) if mileage is None else mileage,
@@ -85,6 +105,8 @@ def parse_listing(raw):
         make=vehicle.get("make"), model=vehicle.get("model"),
         # The caravan section is filtered on this category. Cars have no category in the results.
         body="Camper: Panel van" if caravan else "", beds=base.digits(icons.get("bed")))
+    item["engine_cc"] = engine_cc(vehicle.get("engineDisplacementInCCM"))
+    return item
 
 
 def parse_page(page):
@@ -143,6 +165,8 @@ def parse_details(page):
         "gear": vehicle.get("transmissionType"),
         "year": base.year_of(vehicle.get("firstRegistrationDateRaw")) or base.year_of(vehicle.get("productionYear")),
         "listed_at": base.parse_date(advert.get("createdTimestampWithOffset")),
+        "engine_cc": engine_cc(vehicle.get("rawDisplacementInCCM")),
+        "chassis": van_make(vehicle.get("chassisManufacturerName")) or _HSN.get(str(vehicle.get("hsnTsn") or "")[:4], ""),
     }
     facts.update({key: 1 for label, key in _EQUIPMENT.items() if label in equipment})
     return facts

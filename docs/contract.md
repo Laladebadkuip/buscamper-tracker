@@ -23,13 +23,15 @@ Never work around a refusal or bot check.
 id "<key>:<site id>", source, url, title, version, description (all useful advert text), price (int EUR or None),
 mileage (km), year, fuel, gear, power_hp, image (https url), country (ISO), city, seller, seller_type ("dealer"|"private"|""),
 listed_at (unix), and when the site states them as fields: make, model, body (the site's own category text), length_cm,
-roof, beds, seats, toilet, shower, heating, solar.
+roof, beds, seats, toilet, shower, heating, solar. Optional, set on the returned dict: chassis (van make as a site field), engine_cc,
+engine_make ("Fiat", "Ford", "Mercedes" or "other").
 
 ## 3. Facts: `facts.enrich(raw) -> dict` (copy of raw plus)
 
 - camper_type: "bus" | "other" | "unknown"   ("other" = semi-integrated, alcove, integrated, caravan, parts, rental ad, bare van)
 - base: van make ("Fiat", "Volkswagen", ...) or ""       converter: ("Hymer", "Pössl", ...) or ""
-- base_maybe: when base is "", the vans this model is built on (docs/model-bases.json). One name = almost certain, several = one of these
+- base_maybe: when base is "", the vans this model can be built on, from maker data (docs/model-vans.json), counted
+  adverts (docs/model-bases.json) and the engine (facts_vans.py). One name = almost certain, several = one of these
 - brands: unique list of base + converter (+ make)       model: short model name or ""
 - length_cm: int or None; length_est: 1 when derived from a known model length, else 0
 - roof: "hefdak" | "hoogdak" | "hoogdak_hefdak" | "standaard" | ""

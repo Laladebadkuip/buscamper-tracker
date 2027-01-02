@@ -52,6 +52,12 @@ class TruckScout24Test(unittest.TestCase):
         self.assertEqual((reduced["toilet"], reduced["shower"], reduced["heating"], reduced["solar"]), (1, 1, 1, None))
         self.assertEqual((belgian["country"], belgian["title"]), ("BE", "Karmann Davis LifeStyle 620 Pop-Up"))
         self.assertEqual(centimetres["length_cm"], 514)
+        self.assertEqual([x["chassis"] for x in items], ["", "", "Fiat", "Fiat", ""])     # Fahrgestellhersteller
+
+    def test_engine_size(self):
+        facts = site._facts({"Hubraum": "2.179 cm³", "Fahrgestellhersteller": "MERCEDES"})
+        self.assertEqual((facts["engine_cc"], facts["chassis"]), (2179, "Mercedes"))
+        self.assertEqual((site._facts({})["engine_cc"], site._facts({})["chassis"]), (None, ""))
 
     def test_search_drops_suggestions_outside_the_limits(self):
         self.fetch.side_effect = [last_page(4)] + [EMPTY] * 4

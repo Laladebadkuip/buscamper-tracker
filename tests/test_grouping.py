@@ -3,7 +3,7 @@ import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from grouping import assign_groups, same_vehicle  # noqa: E402
+from grouping import assign_groups, same_vehicle, share_vans  # noqa: E402
 
 
 def van(id="a:1", **kw):
@@ -11,6 +11,22 @@ def van(id="a:1", **kw):
                 price=69900, length_cm=541, roof="hoogdak", country="NL", city="Zwolle", seller="Camper BV", first_seen=1, active=1)
     item.update(kw)
     return item
+
+
+class Vans(unittest.TestCase):
+    def shared(self, **b):
+        two = van(**{"id": "b:1", "base": "", "base_maybe": ["Citroën", "Fiat"], **b})
+        share_vans([van(), two])
+        return two["base_maybe"]
+
+    def test_other_site_names_the_van(self):
+        self.assertEqual(self.shared(price=68000), ["Fiat"])
+        for change in (dict(id="a:2"), dict(mileage=45000), dict(year=2023), dict(converter="Pössl"), dict(converter=""), dict(price=50000)):
+            with self.subTest(change):
+                self.assertEqual(self.shared(**change), ["Citroën", "Fiat"])
+        mixed = [van(), van("b:1", base="Citroën"), van("c:1", base="", base_maybe=[])]
+        share_vans(mixed)
+        self.assertEqual(mixed[2]["base_maybe"], [])
 
 
 class Same(unittest.TestCase):

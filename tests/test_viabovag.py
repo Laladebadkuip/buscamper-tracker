@@ -1,3 +1,4 @@
+import json
 import unittest
 from pathlib import Path
 from unittest import mock
@@ -48,6 +49,37 @@ class ViaBovag(unittest.TestCase):
         result, urls = self.search({"countries": ["DE"]}, 3, [])
         self.assertEqual((result.listings, result.complete, urls), ([], True, []))
 
+    @staticmethod
+    def results(chosen="", options=()):
+        """The fixture as the site sends it, with the filter for the van and, if given, the one chosen."""
+        facets = [{"name": "CamperChassisBrand", "options": [{"name": n, "label": n, "count": c} for n, c in options]}]
+        selected = [{"id": "CamperChassisBrand", "label": chosen}] if chosen else []
+        extra = json.dumps({"selectedFacets": selected, "facets": facets}, separators=(",", ":"))
+        return f"<script>self.__next_f.push([1,{json.dumps(extra)}])</script>" + RESULTS
+
+    def test_full_scan_reads_the_van_filter(self):
+        first = self.results(options=[("fiat", 4), ("citroen", 0), ("fiat-22-m-jet", 1)]).replace('\\"count\\":322', '\\"count\\":4')
+        result, urls = self.search(LIMITS, 100, [first, self.results("Fiat")])
+        self.assertEqual(urls[1:], [viabovag.build_url(LIMITS) + "/merk-voertuig-fiat"])
+        self.assertEqual({x["chassis"] for x in result.listings}, {"Fiat"})
+
+    def test_ignored_van_filter_or_error_labels_nothing(self):
+        first = self.results(options=[("fiat", 4)]).replace('\\"count\\":322', '\\"count\\":4')
+        for answer in (self.results(), self.results("Citroen"), "<html></html>"):
+            result, _ = self.search(LIMITS, 100, [first, answer])
+            self.assertEqual(len(result.listings), 4)
+            self.assertFalse([x for x in result.listings if x.get("chassis")])
+        with self.assertRaises(BlockedError):
+            self.search(LIMITS, 100, [first, BlockedError("geweigerd")])
+
+    def test_ordinary_scan_skips_the_van_filter(self):
+        first = self.results(options=[("fiat", 4)]).replace('\\"count\\":322', '\\"count\\":4')
+        self.assertEqual(len(self.search(LIMITS, viabovag.QUICK_PAGES, [first])[1]), 1)
+
+    def test_chassis_make(self):
+        for text, make in {"Citroen": "Citroën", "Fiat 2.2 m-jet": "Fiat", "MAN": "MAN", "Onbekend": "", "": "", None: ""}.items():
+            self.assertEqual(viabovag.chassis_make(text), make)
+
     def test_errors(self):
         with self.assertRaises(LayoutError):
             viabovag.parse_page("<html></html>")
@@ -66,6 +98,7 @@ class ViaBovag(unittest.TestCase):
         self.assertNotIn("roof", new)
         self.assertTrue(new["description"].startswith("Deze camper is zéér compleet.\nTotale lengte: 541 cm.\nVoorbeeldtekst & meer\n"))
         self.assertIn("Automerk camper: Fiat", new["description"])
+        self.assertEqual(new["chassis"], "Fiat")
         self.assertNotIn("XX000X", new["description"])
         self.assertNotIn("verhuur", new["description"])
 

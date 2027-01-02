@@ -11,6 +11,7 @@ import re
 import urllib.parse
 
 from . import base
+from .autoscout24 import engine_cc, van_make
 from .base import LayoutError, SearchResult, make_listing
 
 KEY = "truckscout24"
@@ -83,6 +84,7 @@ def _facts(labels):
         "fuel": labels.get("Kraftstofftyp", ""), "gear": _GEAR.get(gear.lower(), gear),
         "power_hp": int(power[1]) if power else None, "length_cm": base.length_cm(length),
         "beds": base.digits(labels.get("Anzahl der Betten")), "seats": base.digits(labels.get("Anzahl der Sitzplätze")),
+        "chassis": van_make(labels.get("Fahrgestellhersteller")), "engine_cc": engine_cc(labels.get("Hubraum")),
         **_equipment(labels.get("Ausstattung")),
     }
 
@@ -104,11 +106,13 @@ def parse_card(card):
     # a reduced price comes first, the old price follows
     price = card.select_one("[data-grid=price] .h4")
     image = card.select_one("[data-grid=image] img[src^=https]")
+    facts = _facts(labels)
+    extra = {key: facts.pop(key) for key in ("chassis", "engine_cc")}    # not known to make_listing
     return make_listing(
         KEY, card["data-listing-id"], urllib.parse.urljoin(BASE, link["href"]), " ".join(names) or _squash(link),
         base.digits(_squash(price)) or None, description=info.get_text().strip(), image=image["src"] if image else None,
         country=_FLAGS.get(code[1], code[1]) if code else "", city=_squash(place), make=make, model=model, body=CATEGORY,
-        **_facts(labels))
+        **facts) | extra
 
 
 def parse_page(page):
