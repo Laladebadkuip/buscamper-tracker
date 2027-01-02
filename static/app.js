@@ -414,7 +414,7 @@ function mountFilters(panel) {
         h("span", null, text), h("span", { class: "tally" })), toggle);
     const expander = (base, open) => h("button", {
       type: "button", class: "icon-button expand", "aria-expanded": String(open), "aria-label": `Campermerken: ${vanName(base)}`, "data-focus": `van ${base}`,
-      onclick: () => { if (open) opened.delete(base); else opened.add(base); render(); $(`[data-focus="${CSS.escape(`van ${base}`)}"]`, box)?.focus(); },
+      onclick: () => { if (open) opened.delete(base); else opened.add(base); render(); $(`[data-focus="${CSS.escape(`van ${base}`)}"]`, box)?.focus({ preventScroll: true }); },
     }, icon("chevron"));
     updates.push((counts) => {
       const picked = S.filters.brands, tally = counts.brands, total = (v) => c.total.get(v) || 0;
@@ -591,11 +591,22 @@ function render() {
   renderResults();
 }
 
-/** Replaces children and returns the keyboard focus to the same control, or to its neighbour. */
+/** Changes only the children that differ: replacing them all makes the browser lose its scroll position. */
+function place(box, children) {
+  const wanted = new Set(children);
+  children.forEach((el, i) => {
+    const now = box.childNodes[i];
+    if (now === el) return;
+    if (now && !wanted.has(now)) now.replaceWith(el); else box.insertBefore(el, now || null);
+  });
+  while (box.childNodes.length > children.length) box.lastChild.remove();
+}
+
+/** Redraws children and returns the keyboard focus to the same control, or to its neighbour. */
 function redraw(box, children) {
   const active = box.contains(document.activeElement) ? document.activeElement.dataset.focus : null;
   const index = active ? [...box.querySelectorAll("[data-focus]")].indexOf(document.activeElement) : -1;
-  box.replaceChildren(...children);
+  place(box, children);
   if (!active) return;
   const all = [...box.querySelectorAll("[data-focus]")];
   (all.find((el) => el.dataset.focus === active) || all[Math.min(index, all.length - 1)] || $("#results")).focus({ preventScroll: true });
